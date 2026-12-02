@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this dataset with the associated manuscript, which is under review."
+type: dataset
+title: "FCS–HRS Collaborative Planning Data"
+authors:
+  - family-names: Sun
+    given-names: Xiuchuan
+  - family-names: Östlund
+    given-names: Stefan
+  - family-names: Xu
+    given-names: Qianwen
+url: "https://github.com/Qi521/FCS-HRS-Collaborative-Planning-Data"
+license: CC-BY-4.0
+abstract: "Supporting data for Collaborative Planning of Fast Charging and Hydrogen Refueling Stations in Coupled Multi-Energy and Transportation Systems (IEEE TTE manuscript TTE-Reg-2026-06-1872, under review)."

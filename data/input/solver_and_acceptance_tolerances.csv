@@ -1,0 +1,30 @@
+group,parameter,value,unit
+MOSEK final selected solve,MSK_DPAR_INTPNT_CO_TOL_PFEAS,1e-10,relative or normalized
+MOSEK final selected solve,MSK_DPAR_INTPNT_CO_TOL_DFEAS,1e-10,relative or normalized
+MOSEK final selected solve,MSK_DPAR_INTPNT_CO_TOL_REL_GAP,1e-10,relative or normalized
+MOSEK final selected solve,MSK_DPAR_OPTIMIZER_MAX_TIME,600.0,s
+MOSEK default economic,MSK_DPAR_INTPNT_CO_TOL_PFEAS,1e-09,relative or normalized
+MOSEK default economic,MSK_DPAR_INTPNT_CO_TOL_DFEAS,1e-09,relative or normalized
+MOSEK default economic,MSK_DPAR_INTPNT_CO_TOL_REL_GAP,1e-09,relative or normalized
+Gurobi Master saved settings,MIPGap,0.0,dimensionless
+Gurobi Master saved settings,MIPGapAbs,0.0,million USD/year
+Gurobi Master saved settings,IntFeasTol,1e-05,dimensionless
+Gurobi Master actual cut feasibility,FeasibilityTol,1e-06,scaled row units
+frozen original model acceptance,transport_vehicle_h,0.0001,vehicle/h
+frozen original model acceptance,service_vehicle_h,1e-05,vehicle/h
+frozen original model acceptance,pn_equality_pu,1e-06,p.u.
+frozen original model acceptance,pn_soc_or_bound,1e-05,normalized cone or bound
+frozen original model acceptance,hn_mass_kg_h,0.001,kg/h
+frozen original model acceptance,hn_pressure_bar2,1e-05,bar²
+frozen original model acceptance,ess_mw_or_mwh,1e-06,MW or MWh
+frozen original model acceptance,p2h_mw,1e-07,MW
+GBD outer,relative stopping gap,0.0001,fraction
+GBD integer handoff,rounding of Master candidate,1e-08,integer absolute residual
+TN Wardrop postprocess,used flow threshold,1e-05,vehicle/h
+TN Wardrop postprocess,other reported flow threshold,0.0001,vehicle/h
+TN Wardrop postprocess,other reported flow threshold,0.001,vehicle/h
+TN Wardrop postprocess,strict used-path acceptance,0.05,USD/vehicle
+PN postprocess,SOC tightness threshold,1e-07,p.u.^2
+HN strict input,negative HRS accepted margin,0.0,kg/h
+GBD economic dual support,support allowance,0.1,USD/day
+GBD backup L1,zero threshold,1e-07,original normalized slack

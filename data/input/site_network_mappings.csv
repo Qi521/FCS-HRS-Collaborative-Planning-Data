@@ -1,0 +1,10 @@
+asset,direction_arc_1,direction_arc_2,PN_node,HN_node,represented_equipment
+FCS1,R5,R84,23,,"charger, linked PV and ESS"
+FCS2,R20,R69,14,,"charger, linked PV and ESS"
+FCS3,R27,R62,31,,"charger, linked PV and ESS"
+FCS4,R34,R55,33,,"charger, linked PV and ESS"
+HRS1,R10,R79,6,6,withdrawal and station aux load
+HRS2,R23,R66,10,10,withdrawal and station aux load
+HRS3,R30,R59,25,18,withdrawal and station aux load
+HRS4,R37,R52,30,16,withdrawal and station aux load
+P2H,,,20,13,"electrolyzer, output compressor and injection"

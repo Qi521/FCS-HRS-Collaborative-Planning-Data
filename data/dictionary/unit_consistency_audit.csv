@@ -1,0 +1,24 @@
+quantity,model_unit,report_unit,conversion_or_aggregation,audit_status
+TN OD_and_path_flow,pu,vehicle/h,path_OD_rhs=vehicle/h divided by 1000 and physical_arc_flow=pu times 1000,CONSISTENT
+EV service_load,vehicle/h,MW,50 kWh/vehicle times flow divided by 1000,CONSISTENT
+HV station_hydrogen,vehicle/h,kg/h,5 kg/vehicle times station flow,CONSISTENT
+PN active/reactive_power,pu,MW/Mvar,multiply by 10 MW/MVA reference for pure P/Q quantities,CONSISTENT
+PN squared_voltage,pu^2,pu,voltage magnitude equals square root of U,CONSISTENT
+PN squared_current,pu^2,A,square root of ell times 10 MVA / (sqrt(3)*12.66 kV),CONSISTENT
+PN substation_loading,MW_Mvar,MVA and percent,complex-power magnitude divided by 15 MVA for loading ratio,CONSISTENT
+HN solver_mass_flow,pu_scaled,kg/h,multiply dimensionless mass variable by 10000 kg/h,CONSISTENT
+HN squared_pressure,scaled_bar_a^2,bar(g),sqrt(1000 times phi) minus 1.01325 bar,CONSISTENT
+Weymouth_coefficient,(kg/s)^2/Pa^2,(kg/h)^2/bar^2,multiply SI coefficient by 3600^2 times 100000^2,CONSISTENT
+P2H production,MW,kg/h,electrolyzer MW times 21 and compression modeled separately,CONSISTENT
+P2H compression,kg/h,MW,0.6 kWh/kg times H2 flow divided by 1000,CONSISTENT
+HRS auxiliary,kg/h,MW,3.2 kWh/kg times station flow divided by 1000 including 0.2 pre-cooling,CONSISTENT
+ESS energy_and_power,MWh/MW,MWh/MW,installed MW equals installed MWh divided by 2 h and E accumulates charge/discharge for 1 h,CONSISTENT
+Electricity_purchase,USD/kWh,USD/day,MW times 1000 kW/MW times tariff times 1 h then sum 24 hours,CONSISTENT
+Hydrogen_purchase,USD/kg,USD/day,kg/h times 7 USD/kg times 1 h then sum 24 hours,CONSISTENT
+ESS_throughput,USD/MWh,USD/day,both charge and discharge MW times 1 h times USD/MWh,CONSISTENT
+Traffic_objective,USD/day,USD/year,integrated travel-plus-service potential in J and flow times realized generalized time cost in SC,CONSISTENT_DISTINCT_METRICS
+Capital_investment,USD,USD/year,device_CAPEX times corresponding CRF once and ESS power cost applied to E/2,CONSISTENT
+Scenario_operating_cost,USD/day,USD/year,each daily operating cost times unrestricted-precision representative days per year once,CONSISTENT
+Numerical_joint_objective,Annual_recourse_divided_by_365,USD/year,multiply joint scaled objective by 365 and add separate annualized integer investment once,CONSISTENT
+Currency_and_base_year,case_study_USD,USD/year,no archived complete currency and inflation reconciliation to 2024 across original sources,ARCHIVAL_EVIDENCE_INCOMPLETE
+HN linepack_reference,bar(a) and m^3,kg,volume times mean absolute pressure divided by Z R T per pipe as static estimate,ESTIMATE_ONLY

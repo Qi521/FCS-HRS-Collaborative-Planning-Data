@@ -1,0 +1,24 @@
+metric_id,metric,value,unit,scenario,hour_1based,location,note
+ac_voltage_min_pu,AC 最低电压,0.8999999999905696,p.u.,winter_low,15,母线 22,按归档双精度选择极值。
+ac_voltage_max_pu,AC 最高电压,1.043461465126789,p.u.,spring_high,13,母线 14,按归档双精度选择极值。
+ac_line_loading_max_percent,线路最大 AC 电流负载率,99.99999981418175,%,winter_low,18,支路 1（1→2）,644.942005853496 A，额定 644.942007051916 A。
+ac_substation_loading_max_percent,主变最大 AC 视在功率负载率,94.28090398301511,%,winter_low,18,主变（母线 1）,14.1421355974523 MVA，额定 15 MVA。
+hn_pressure_min,最低重构节点压力,49.96720275407798,bar(g),winter_low,19,节点 20,
+hn_pressure_max,最高重构节点压力,50.0,bar(g),spring_high,1,节点 1,源节点在全部 192 点并列，表列首点。
+hn_hrs_inlet_min,最低重构 HRS 入口压力,49.96751990707335,bar(g),winter_low,19,H3（节点 18）,四个候选节点均核查。仅统计已建站时，最小值与位置相同。
+hn_pipe_flow_max,管道最大质量流量,650.238569993588,kg/h,winter_low,19,管道 1（1→2）,
+hn_pipe_flow_max_over_source_capacity,最大管流占外购氢上限比例,65.0238569993588,%,winter_low,19,管道 1（1→2）,比较分母为外部气源上限 1000 kg/h。
+hn_linepack_min,全网估算管存最小值,5363.080627714871,kg,winter_low,19,全网 19 条管道,按重构绝压和管道几何估算。
+hn_linepack_max,全网估算管存最大值,5365.108694205379,kg,winter_low,3,全网 19 条管道,按重构绝压和管道几何估算。
+fcs_max_utilization,充电站最大小时利用率,98.63271444128678,%,winter_low,17,F1,
+fcs_max_wait,充电站峰值 Davidson 附加等待,72.13761149800467,min,winter_low,17,F1,
+hrs_max_utilization,加氢站最大小时利用率,98.39189476493627,%,winter_low,17,H3,
+hrs_max_wait,加氢站峰值 Davidson 附加等待,22.944369393455087,min,winter_low,17,H3,
+annual_weighted_wait_F1,按服务流加权的全年平均附加等待,9.128916253091282,min,全部 8 场景,,F1,8 场景 × 24 小时，按服务流与年度场景天数加权，分母 120867.312662 辆次/年
+annual_weighted_wait_F2,按服务流加权的全年平均附加等待,8.509038980765611,min,全部 8 场景,,F2,8 场景 × 24 小时，按服务流与年度场景天数加权，分母 10755.4325266 辆次/年
+annual_weighted_wait_F3,按服务流加权的全年平均附加等待,9.225140765747128,min,全部 8 场景,,F3,8 场景 × 24 小时，按服务流与年度场景天数加权，分母 35672.6174998 辆次/年
+annual_weighted_wait_F4,按服务流加权的全年平均附加等待,8.69342206837277,min,全部 8 场景,,F4,8 场景 × 24 小时，按服务流与年度场景天数加权，分母 8634.63731817 辆次/年
+annual_weighted_wait_H1,按服务流加权的全年平均附加等待,,min,全部 8 场景,,H1,未建站，容量和服务量均为零，平均等待无定义
+annual_weighted_wait_H2,按服务流加权的全年平均附加等待,3.1929686440637237,min,全部 8 场景,,H2,8 场景 × 24 小时，按服务流与年度场景天数加权，分母 174201.215033 辆次/年
+annual_weighted_wait_H3,按服务流加权的全年平均附加等待,3.576179564235602,min,全部 8 场景,,H3,8 场景 × 24 小时，按服务流与年度场景天数加权，分母 187690.538463 辆次/年
+annual_weighted_wait_H4,按服务流加权的全年平均附加等待,0.8263331520929951,min,全部 8 场景,,H4,8 场景 × 24 小时，按服务流与年度场景天数加权，分母 76108.2465287 辆次/年

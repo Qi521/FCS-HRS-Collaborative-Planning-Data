@@ -1,0 +1,809 @@
+file,data_rows,column_index_1based,column_name,unit,definition,empty_values
+data/dictionary/unit_consistency_audit.csv,23,1,quantity,identifier or text,Model quantity or accounting step audited,0
+data/dictionary/unit_consistency_audit.csv,23,2,model_unit,unit label,Unit or scale in the optimization model or source calculation,0
+data/dictionary/unit_consistency_audit.csv,23,3,report_unit,unit label,Unit or scale in reported engineering or economic results,0
+data/dictionary/unit_consistency_audit.csv,23,4,conversion_or_aggregation,text,Description or expression for the corresponding unit conversion or cost aggregation,0
+data/dictionary/unit_consistency_audit.csv,23,5,audit_status,category,"Archived unit-audit status, including estimated or limited documentation",0
+data/input/capex_crf.csv,7,1,asset,identifier,Asset technology class,0
+data/input/capex_crf.csv,7,2,parameter,identifier,Source configuration key for the purchase cost,0
+data/input/capex_crf.csv,7,3,purchase_input,per row in unit,"Unannualized investment cost per site, unit or nameplate capacity",0
+data/input/capex_crf.csv,7,4,unit,unit label,Unit for purchase_input,0
+data/input/capex_crf.csv,7,5,real_discount_rate,fraction/year,Real annual discount rate written as a decimal fraction,0
+data/input/capex_crf.csv,7,6,lifetime_years,year,Economic service life used in the recovery factor,0
+data/input/capex_crf.csv,7,7,crf_per_year,1/year,Capital recovery factor converting purchase cost into an annual charge,0
+data/input/capex_crf.csv,7,8,annual_unit_cost,per row in annual_unit,"Annualized cost per site, device or unit of installed capacity",0
+data/input/capex_crf.csv,7,9,annual_unit,unit label,Unit for annual_unit_cost,0
+data/input/capex_crf.csv,7,10,status,category,Status of the source cost as a case-study assumption,0
+data/input/hn_nodes.csv,20,1,node,identifier,Hydrogen-network node number,0
+data/input/hn_nodes.csv,20,2,role,category,Node role recorded in the synthetic node design,0
+data/input/hn_nodes.csv,20,3,physical_location_status,text,Availability of verified physical coordinates for the model node,0
+data/input/hn_nodes.csv,20,4,candidate_hrs,identifier (optional),"Mapped candidate HRS identifier H1–H4, blank when inapplicable",16
+data/input/hn_nodes.csv,20,5,p2h_injection,Boolean,True at the P2H hydrogen injection node,0
+data/input/hn_nodes.csv,20,6,is_fixed_pressure_root,Boolean,True at the external source with prescribed pressure,0
+data/input/hn_nodes.csv,20,7,unscaled_reference_kg_h,kg/h,Original synthetic industrial base demand before the regional scaling factor,0
+data/input/hn_nodes.csv,20,8,base_demand_kg_h,kg/h,Constant hourly industrial demand used in the revised planning case,0
+data/input/hn_nodes.csv,20,9,pressure_min_bar_g,bar(g),"Nodal lower operating pressure, gauge",0
+data/input/hn_nodes.csv,20,10,pressure_max_bar_g,bar(g),"Nodal upper operating pressure, gauge",0
+data/input/hn_nodes.csv,20,11,pressure_min_bar_a,bar(a),Nodal lower pressure in absolute units for hydraulic calculations,0
+data/input/hn_nodes.csv,20,12,pressure_max_bar_a,bar(a),Nodal upper pressure in absolute units for hydraulic calculations,0
+data/input/hn_nodes.csv,20,13,hrs_inlet_min_bar_g,"bar(g), optional",Minimum HRS inlet pressure on candidate HRS nodes only,16
+data/input/hn_nodes.csv,20,14,root_pressure_bar_g,"bar(g), optional",Fixed gauge pressure at the external source only,19
+data/input/hn_nodes.csv,20,15,root_external_supply_limit_kg_h,"kg/h, optional",External hydrogen supply limit on the source node,19
+data/input/hn_pipes.csv,19,1,pipe,identifier,Hydrogen pipe number,0
+data/input/hn_pipes.csv,19,2,from_node,identifier,Tail of the prescribed pipe-flow orientation,0
+data/input/hn_pipes.csv,19,3,to_node,identifier,Head of the prescribed pipe-flow orientation,0
+data/input/hn_pipes.csv,19,4,length_m,m,Synthetic pipeline length adopted in the case,0
+data/input/hn_pipes.csv,19,5,inner_diameter_m,m,Internal diameter used in the pressure-drop coefficient,0
+data/input/hn_pipes.csv,19,6,darcy_f,dimensionless,Darcy friction factor,0
+data/input/hn_pipes.csv,19,7,compressibility_z,dimensionless,Hydrogen compressibility factor used in the steady-state model,0
+data/input/hn_pipes.csv,19,8,temperature_K,K,Nominal constant gas temperature,0
+data/input/hn_pipes.csv,19,9,specific_gas_constant_J_kg_K,J/(kg K),"Specific gas constant of hydrogen, universal gas constant divided by molar mass",0
+data/input/hn_pipes.csv,19,10,weymouth_K_kg2_s2_Pa2,(kg/s)^2/Pa^2,Pressure-drop coefficient K with mass in kg/s and absolute pressure in Pa,0
+data/input/hn_pipes.csv,19,11,weymouth_K_kg2_h2_bar2,(kg/h)^2/bar^2,Pressure-drop coefficient K with mass in kg/h and absolute pressure in bar,0
+data/input/hn_pipes.csv,19,12,implied_pressure_box_flow_envelope_kg_h,kg/h,Nonnegative pipe flow bound implied by the pressure box and conic constraint,0
+data/input/hn_pipes.csv,19,13,postcheck_velocity_screen_m_s,m/s,Reference gas velocity for post-solve screening,0
+data/input/hn_pipes.csv,19,14,length_source,category,Provenance class of the chosen case-study length,0
+data/input/hn_pipes.csv,19,15,diameter_source,category,Provenance class of the chosen internal diameter,0
+data/input/hourly_tariffs.csv,24,1,hour_1based,index (1–24),"Model hour, one-based position within the representative day",0
+data/input/hourly_tariffs.csv,24,2,hour_0based,index (0–23),Zero-based hourly array index,0
+data/input/hourly_tariffs.csv,24,3,electricity_original_USD_kWh,USD/kWh,Unscaled representative electricity price in the input shape,0
+data/input/hourly_tariffs.csv,24,4,electricity_applied_USD_kWh,USD/kWh,Modeled electricity purchase tariff after rescaling the daily mean,0
+data/input/hourly_tariffs.csv,24,5,external_hydrogen_USD_kg,USD/kg,Purchase price for external hydrogen supply,0
+data/input/hourly_tariffs.csv,24,6,ess_throughput_USD_MWh,USD/MWh,ESS operating charge applied to both charge and discharge throughput,0
+data/input/model_parameters.csv,58,1,group,category,"Engineering, network, P2H or economic parameter group",0
+data/input/model_parameters.csv,58,2,parameter,identifier,Parameter key used in code or an explicit name for a derived value,0
+data/input/model_parameters.csv,58,3,value,per row in unit,Stored active or derived case-study parameter value,0
+data/input/model_parameters.csv,58,4,unit,unit label,"Physical or numerical unit of value, defined separately for each row",0
+data/input/pn_branches.csv,32,1,branch,identifier,In-service distribution branch number,0
+data/input/pn_branches.csv,32,2,upstream,identifier,Upstream distribution bus on the radial orientation,0
+data/input/pn_branches.csv,32,3,downstream,identifier,Downstream distribution bus on the radial orientation,0
+data/input/pn_branches.csv,32,4,r_ohm,Ω,Series branch resistance in physical units,0
+data/input/pn_branches.csv,32,5,x_ohm,Ω,Series branch reactance in physical units,0
+data/input/pn_branches.csv,32,6,r_pu,p.u.,Series branch resistance divided by the impedance base,0
+data/input/pn_branches.csv,32,7,x_pu,p.u.,Series branch reactance divided by the impedance base,0
+data/input/pn_branches.csv,32,8,current_square_limit_pu2,p.u.^2,Upper limit on the squared branch current magnitude,0
+data/input/pn_branches.csv,32,9,current_limit_A,A,Physical branch current limit recovered from the squared per-unit limit,0
+data/input/pn_bus_base_loads.csv,33,1,bus,identifier,Distribution-system bus number,0
+data/input/pn_bus_base_loads.csv,33,2,p_base_kW,kW,Nominal active load before the hourly shape is applied,0
+data/input/pn_bus_base_loads.csv,33,3,q_base_kVAr,kvar,Nominal reactive load before the hourly shape is applied,0
+data/input/pn_bus_base_loads.csv,33,4,voltage_min_pu,p.u.,Lower bound on voltage magnitude,0
+data/input/pn_bus_base_loads.csv,33,5,voltage_max_pu,p.u.,Upper bound on voltage magnitude,0
+data/input/pn_bus_base_loads.csv,33,6,fixed_root_voltage_pu,"p.u., optional",Prescribed voltage magnitude of the PN root only,32
+data/input/pn_hourly_loads.csv,792,1,hour_1based,index (1–24),One-based representative-day hour,0
+data/input/pn_hourly_loads.csv,792,2,hour_0based,index (0–23),Zero-based hourly array index,0
+data/input/pn_hourly_loads.csv,792,3,bus,identifier,Distribution-system bus number,0
+data/input/pn_hourly_loads.csv,792,4,load_shape_pu,dimensionless,Common hourly multiplier of nominal active and reactive demand,0
+data/input/pn_hourly_loads.csv,792,5,p_kW,kW,Hourly active base load after applying the load shape,0
+data/input/pn_hourly_loads.csv,792,6,q_kVAr,kvar,Hourly reactive base load after applying the load shape,0
+data/input/pn_hourly_loads.csv,792,7,p_pu,p.u.,Hourly active base load on the model power base,0
+data/input/pn_hourly_loads.csv,792,8,q_pu,p.u.,Hourly reactive base load on the model power base,0
+data/input/pv_eight_scenarios.csv,192,1,scenario,identifier,Normalized representative PV scenario identifier,0
+data/input/pv_eight_scenarios.csv,192,2,hour_1based,index (1–24),One-based hour within the representative day,0
+data/input/pv_eight_scenarios.csv,192,3,hour_0based,index (0–23),Zero-based hourly PV array index,0
+data/input/pv_eight_scenarios.csv,192,4,capacity_factor,dimensionless,Available PV power divided by rated PV power at that hour,0
+data/input/pv_eight_scenarios.csv,192,5,availability_W_per_kWp,W/kWp,Hourly available output per 1 kWp installed,0
+data/input/pv_eight_scenarios.csv,192,6,annual_weight_days,days/year,"Unrounded day count weight D_k, repeated for each hour of the same scenario",0
+data/input/pv_scenario_weights.csv,8,1,scenario,identifier,Normalized representative PV scenario identifier,0
+data/input/pv_scenario_weights.csv,8,2,source_label,category,Original label in the archived PV weight table,0
+data/input/pv_scenario_weights.csv,8,3,season,category,Seasonal group used for clustering,0
+data/input/pv_scenario_weights.csv,8,4,irradiance_class,category,High/Low label ranked by total representative PV energy within the season,0
+data/input/pv_scenario_weights.csv,8,5,sampled_days,day count,Training days assigned to the representative cluster,0
+data/input/pv_scenario_weights.csv,8,6,total_usable_days,day count,Total valid days in the training pool across all clusters,0
+data/input/pv_scenario_weights.csv,8,7,annual_weight_days,days/year,Unrounded weight D_k = 365 × sampled_days / total_usable_days,0
+data/input/pv_scenario_weights.csv,8,8,daily_energy_kWh_per_kWp,kWh/kWp per representative day,Energy of the 24-hour centroid profile per installed PV capacity,0
+data/input/site_network_mappings.csv,9,1,asset,identifier,Candidate charging/refueling station identifier or the P2H interface,0
+data/input/site_network_mappings.csv,9,2,direction_arc_1,identifier (optional),First directed TN service arc of the physical station,1
+data/input/site_network_mappings.csv,9,3,direction_arc_2,identifier (optional),Reverse-direction TN service arc of the same physical station,1
+data/input/site_network_mappings.csv,9,4,PN_node,identifier,"PN bus for charger/co-located PV/ESS, HRS auxiliary load, or P2H draw",0
+data/input/site_network_mappings.csv,9,5,HN_node,identifier (optional),HN node for HRS withdrawal or P2H injection,4
+data/input/site_network_mappings.csv,9,6,represented_equipment,text,Description of the modeled equipment and coupling at the mapped asset,0
+data/input/solver_and_acceptance_tolerances.csv,29,1,group,category,"Solver, algorithm, original-model acceptance or postprocessing stage",0
+data/input/solver_and_acceptance_tolerances.csv,29,2,parameter,identifier or text,"Exact solver option, residual limit, or audit setting name",0
+data/input/solver_and_acceptance_tolerances.csv,29,3,value,per row in unit,Archived numerical setting or threshold value,0
+data/input/solver_and_acceptance_tolerances.csv,29,4,unit,unit label,Criterion-specific unit or solver-scale convention of value,0
+data/input/tn_arcs.csv,88,1,arc,identifier,Directed traffic arc identifier R1–R88,0
+data/input/tn_arcs.csv,88,2,from_node,identifier,Tail of the directed traffic arc,0
+data/input/tn_arcs.csv,88,3,to_node,identifier,Head of the directed traffic arc,0
+data/input/tn_arcs.csv,88,4,optimization_arc_type,category,"Model role: BPR road, FCS service, HRS service, or connector/bypass",0
+data/input/tn_arcs.csv,88,5,physical_service_site,identifier (optional),Station F1–F4 or H1–H4 associated with a service arc,72
+data/input/tn_arcs.csv,88,6,active_BPR_capacity_veh_h,"vehicle/h, optional",Capacity used in the active BPR term for the specified road arc,48
+data/input/tn_arcs.csv,88,7,active_BPR_free_flow_min,"min, optional","Free-flow travel time used by the active BPR term, in minutes",48
+data/input/tn_arcs.csv,88,8,active_BPR_free_flow_h,"h, optional",The same active BPR free-flow travel time in hours,48
+data/input/tn_arcs.csv,88,9,route_screening_arc_cost,nominal min per traversal,Fixed arc weight used by the route generator in the 1.5-times rule,0
+data/input/tn_arcs.csv,88,10,inherited_t0_min_for_reference,min,Inherited V0 arc t0 listed for traceability; active BPR fields and final station parameters specify active operating terms,0
+data/input/tn_nodes.csv,47,1,node,identifier,"Traffic vertex identifier, T for original intersections or I for auxiliary vertices",0
+data/input/tn_nodes.csv,47,2,type,category,Original intersection or auxiliary traffic-network vertex,0
+data/input/tn_od_hourly.csv,1152,1,scenario,identifier,Regional traffic-demand case used by the final model,0
+data/input/tn_od_hourly.csv,1152,2,vehicle_class,category,E = EV requiring public charging; H = HV requiring public refueling; G = GV-type without public service in the TN,0
+data/input/tn_od_hourly.csv,1152,3,od,identifier,Class-specific directional origin–destination key joined to the path table,0
+data/input/tn_od_hourly.csv,1152,4,hour_1based,index (1–24),One-based model hour within the daily OD profile,0
+data/input/tn_od_hourly.csv,1152,5,hour_0based,index (0–23),Zero-based hourly index within the array,0
+data/input/tn_od_hourly.csv,1152,6,demand_veh_h,vehicle/h,Hourly calibrated demand for that class and ordered OD,0
+data/input/tn_od_hourly.csv,1152,7,demand_pu,p.u.,Demand expressed on the 1000 vehicle/h traffic base,0
+data/input/tn_od_hourly.csv,1152,8,representative_day_hours,h per time step,"Length of one dispatch interval, one hour in this model",0
+data/input/tn_path_incidence.csv,842,1,od,identifier,Class-specific directional origin–destination key,0
+data/input/tn_path_incidence.csv,842,2,vehicle_class,category,E = EV; H = HV; G = GV-type,0
+data/input/tn_path_incidence.csv,842,3,path_index_0based,index (0-based),Zero-based route index within the source workbook/OD group,0
+data/input/tn_path_incidence.csv,842,4,ordered_arcs,identifier list,Space-separated directed arc identifiers in travel order,0
+data/input/tn_path_incidence.csv,842,5,ordered_nodes,identifier list,Space-separated nodes in travel order including origin and destination,0
+data/input/tn_path_incidence.csv,842,6,service_site,identifier (optional),Physical station identifier for route service; blank on GV-type routes,170
+data/input/tn_path_incidence.csv,842,7,screening_cost,nominal min per route,"Total fixed arc weight used in route filtering, with nominal service weights where applicable",0
+data/input/tn_path_incidence.csv,842,8,R1,dimensionless binary (0/1),"Incidence of arc R1 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,9,R2,dimensionless binary (0/1),"Incidence of arc R2 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,10,R3,dimensionless binary (0/1),"Incidence of arc R3 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,11,R4,dimensionless binary (0/1),"Incidence of arc R4 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,12,R5,dimensionless binary (0/1),"Incidence of arc R5 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,13,R6,dimensionless binary (0/1),"Incidence of arc R6 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,14,R7,dimensionless binary (0/1),"Incidence of arc R7 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,15,R8,dimensionless binary (0/1),"Incidence of arc R8 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,16,R9,dimensionless binary (0/1),"Incidence of arc R9 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,17,R10,dimensionless binary (0/1),"Incidence of arc R10 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,18,R11,dimensionless binary (0/1),"Incidence of arc R11 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,19,R12,dimensionless binary (0/1),"Incidence of arc R12 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,20,R13,dimensionless binary (0/1),"Incidence of arc R13 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,21,R14,dimensionless binary (0/1),"Incidence of arc R14 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,22,R15,dimensionless binary (0/1),"Incidence of arc R15 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,23,R16,dimensionless binary (0/1),"Incidence of arc R16 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,24,R17,dimensionless binary (0/1),"Incidence of arc R17 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,25,R18,dimensionless binary (0/1),"Incidence of arc R18 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,26,R19,dimensionless binary (0/1),"Incidence of arc R19 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,27,R20,dimensionless binary (0/1),"Incidence of arc R20 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,28,R21,dimensionless binary (0/1),"Incidence of arc R21 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,29,R22,dimensionless binary (0/1),"Incidence of arc R22 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,30,R23,dimensionless binary (0/1),"Incidence of arc R23 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,31,R24,dimensionless binary (0/1),"Incidence of arc R24 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,32,R25,dimensionless binary (0/1),"Incidence of arc R25 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,33,R26,dimensionless binary (0/1),"Incidence of arc R26 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,34,R27,dimensionless binary (0/1),"Incidence of arc R27 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,35,R28,dimensionless binary (0/1),"Incidence of arc R28 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,36,R29,dimensionless binary (0/1),"Incidence of arc R29 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,37,R30,dimensionless binary (0/1),"Incidence of arc R30 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,38,R31,dimensionless binary (0/1),"Incidence of arc R31 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,39,R32,dimensionless binary (0/1),"Incidence of arc R32 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,40,R33,dimensionless binary (0/1),"Incidence of arc R33 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,41,R34,dimensionless binary (0/1),"Incidence of arc R34 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,42,R35,dimensionless binary (0/1),"Incidence of arc R35 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,43,R36,dimensionless binary (0/1),"Incidence of arc R36 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,44,R37,dimensionless binary (0/1),"Incidence of arc R37 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,45,R38,dimensionless binary (0/1),"Incidence of arc R38 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,46,R39,dimensionless binary (0/1),"Incidence of arc R39 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,47,R40,dimensionless binary (0/1),"Incidence of arc R40 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,48,R41,dimensionless binary (0/1),"Incidence of arc R41 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,49,R42,dimensionless binary (0/1),"Incidence of arc R42 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,50,R43,dimensionless binary (0/1),"Incidence of arc R43 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,51,R44,dimensionless binary (0/1),"Incidence of arc R44 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,52,R45,dimensionless binary (0/1),"Incidence of arc R45 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,53,R46,dimensionless binary (0/1),"Incidence of arc R46 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,54,R47,dimensionless binary (0/1),"Incidence of arc R47 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,55,R48,dimensionless binary (0/1),"Incidence of arc R48 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,56,R49,dimensionless binary (0/1),"Incidence of arc R49 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,57,R50,dimensionless binary (0/1),"Incidence of arc R50 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,58,R51,dimensionless binary (0/1),"Incidence of arc R51 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,59,R52,dimensionless binary (0/1),"Incidence of arc R52 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,60,R53,dimensionless binary (0/1),"Incidence of arc R53 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,61,R54,dimensionless binary (0/1),"Incidence of arc R54 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,62,R55,dimensionless binary (0/1),"Incidence of arc R55 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,63,R56,dimensionless binary (0/1),"Incidence of arc R56 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,64,R57,dimensionless binary (0/1),"Incidence of arc R57 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,65,R58,dimensionless binary (0/1),"Incidence of arc R58 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,66,R59,dimensionless binary (0/1),"Incidence of arc R59 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,67,R60,dimensionless binary (0/1),"Incidence of arc R60 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,68,R61,dimensionless binary (0/1),"Incidence of arc R61 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,69,R62,dimensionless binary (0/1),"Incidence of arc R62 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,70,R63,dimensionless binary (0/1),"Incidence of arc R63 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,71,R64,dimensionless binary (0/1),"Incidence of arc R64 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,72,R65,dimensionless binary (0/1),"Incidence of arc R65 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,73,R66,dimensionless binary (0/1),"Incidence of arc R66 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,74,R67,dimensionless binary (0/1),"Incidence of arc R67 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,75,R68,dimensionless binary (0/1),"Incidence of arc R68 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,76,R69,dimensionless binary (0/1),"Incidence of arc R69 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,77,R70,dimensionless binary (0/1),"Incidence of arc R70 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,78,R71,dimensionless binary (0/1),"Incidence of arc R71 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,79,R72,dimensionless binary (0/1),"Incidence of arc R72 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,80,R73,dimensionless binary (0/1),"Incidence of arc R73 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,81,R74,dimensionless binary (0/1),"Incidence of arc R74 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,82,R75,dimensionless binary (0/1),"Incidence of arc R75 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,83,R76,dimensionless binary (0/1),"Incidence of arc R76 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,84,R77,dimensionless binary (0/1),"Incidence of arc R77 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,85,R78,dimensionless binary (0/1),"Incidence of arc R78 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,86,R79,dimensionless binary (0/1),"Incidence of arc R79 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,87,R80,dimensionless binary (0/1),"Incidence of arc R80 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,88,R81,dimensionless binary (0/1),"Incidence of arc R81 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,89,R82,dimensionless binary (0/1),"Incidence of arc R82 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,90,R83,dimensionless binary (0/1),"Incidence of arc R83 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,91,R84,dimensionless binary (0/1),"Incidence of arc R84 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,92,R85,dimensionless binary (0/1),"Incidence of arc R85 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,93,R86,dimensionless binary (0/1),"Incidence of arc R86 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,94,R87,dimensionless binary (0/1),"Incidence of arc R87 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+data/input/tn_path_incidence.csv,842,95,R88,dimensionless binary (0/1),"Incidence of arc R88 in this path (1 present, 0 absent). Join to TN_ARCS.arc.",0
+figures_data/fig8_data.csv,27,1,master_iteration,index,"Master iteration number, with index 0 reserved for initialization.",0
+figures_data/fig8_data.csv,27,2,candidate_feasible,Boolean,Recorded feasibility of the current master candidate.,1
+figures_data/fig8_data.csv,27,3,feasibility_cut_added,Boolean,Whether a feasibility cut was added in this iteration.,0
+figures_data/fig8_data.csv,27,4,LB_USD_year,USD/year,Lb.,1
+figures_data/fig8_data.csv,27,5,best_UB_USD_year,USD/year,Best ub.,0
+figures_data/fig8_data.csv,27,6,relative_gap,fraction,"Relative optimization gap, reported as a fraction.",1
+figures_data/figure_convergence.csv,27,1,master_iteration,index,"Master iteration number, with index 0 reserved for initialization.",0
+figures_data/figure_convergence.csv,27,2,candidate_feasible,Boolean,Recorded feasibility of the current master candidate.,1
+figures_data/figure_convergence.csv,27,3,feasibility_cut_added,Boolean,Whether a feasibility cut was added in this iteration.,0
+figures_data/figure_convergence.csv,27,4,LB_USD_year,USD/year,Lb.,1
+figures_data/figure_convergence.csv,27,5,best_UB_USD_year,USD/year,Best ub.,0
+figures_data/figure_convergence.csv,27,6,relative_gap,fraction,"Relative optimization gap, reported as a fraction.",1
+figures_data/figure_hn_profiles.csv,212,1,panel,identifier,Panel in the source plot or supplementary plot.,0
+figures_data/figure_hn_profiles.csv,212,2,metric_id,identifier,Stable identifier of the physical or numerical metric.,0
+figures_data/figure_hn_profiles.csv,212,3,scenario,identifier,Representative-day scenario identifier.,0
+figures_data/figure_hn_profiles.csv,212,4,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+figures_data/figure_hn_profiles.csv,212,5,position,identifier,"Bus, pipe, station, or aggregate attached to the observation.",192
+figures_data/figure_hn_profiles.csv,212,6,value,per row in unit,"Physical, economic, or model value for the row.",0
+figures_data/figure_hn_profiles.csv,212,7,unit,unit label,Unit used for the numerical value in this row.,0
+figures_data/figure_hn_profiles.csv,212,8,station,station identifier,"Station colocated with the plotted network node, where present.",208
+figures_data/figure_hn_profiles.csv,212,9,node_role,category,Hydrogen node role in the plotted pressure profile.,192
+figures_data/figure_hn_profiles.csv,212,10,station_built,Boolean,Whether the colocated station was built.,208
+figures_data/figure_joint_operation.csv,1368,1,panel,identifier,Panel in the source plot or supplementary plot.,0
+figures_data/figure_joint_operation.csv,1368,2,metric_id,identifier,Stable identifier of the physical or numerical metric.,0
+figures_data/figure_joint_operation.csv,1368,3,scenario,identifier,Representative-day scenario identifier.,0
+figures_data/figure_joint_operation.csv,1368,4,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+figures_data/figure_joint_operation.csv,1368,5,position,identifier,"Bus, pipe, station, or aggregate attached to the observation.",336
+figures_data/figure_joint_operation.csv,1368,6,value,per row in unit,"Physical, economic, or model value for the row.",0
+figures_data/figure_joint_operation.csv,1368,7,unit,unit label,Unit used for the numerical value in this row.,0
+figures_data/figure_joint_operation.csv,1368,8,plotted,Boolean,Whether the datum is drawn in the corresponding release figure.,0
+figures_data/figure_out_of_sample.csv,365,1,date,ISO 8601 date,Calendar day in fixed Central European Time (UTC+01:00).,0
+figures_data/figure_out_of_sample.csv,365,2,season,category,Season of the representative day or calendar observation.,0
+figures_data/figure_out_of_sample.csv,365,3,classification,category,Final daily feasibility or numerical-acceptance classification.,0
+figures_data/figure_out_of_sample.csv,365,4,accepted,0/1,Whether the daily operating point passed the release acceptance check.,0
+figures_data/figure_out_of_sample.csv,365,5,Q_daily_usd,USD/day,"Daily operating objective, including the traffic potential cost.",1
+figures_data/figure_out_of_sample.csv,365,6,Q_plot_thousand_usd_day,10^3 USD/day,Daily operating objective in the units of the plot axis.,1
+figures_data/figure_out_of_sample.csv,365,7,planning_plot_usd_day,USD/day,Planning plot.,0
+figures_data/figure_out_of_sample.csv,365,8,planning_unrounded_usd_day,USD/day,Planning unrounded.,0
+figures_data/figure_out_of_sample.csv,365,9,plotted,Boolean,Whether the datum is drawn in the corresponding release figure.,0
+figures_data/figure_pn_profiles.csv,258,1,panel,identifier,Panel in the source plot or supplementary plot.,0
+figures_data/figure_pn_profiles.csv,258,2,metric_id,identifier,Stable identifier of the physical or numerical metric.,0
+figures_data/figure_pn_profiles.csv,258,3,scenario,identifier,Representative-day scenario identifier.,0
+figures_data/figure_pn_profiles.csv,258,4,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+figures_data/figure_pn_profiles.csv,258,5,position,identifier,"Bus, pipe, station, or aggregate attached to the observation.",192
+figures_data/figure_pn_profiles.csv,258,6,selection,category,"Criterion for selecting the observation, if applicable.",192
+figures_data/figure_pn_profiles.csv,258,7,value,per row in unit,"Physical, economic, or model value for the row.",0
+figures_data/figure_pn_profiles.csv,258,8,unit,unit label,Unit used for the numerical value in this row.,0
+figures_data/figure_pn_profiles.csv,258,9,lower_limit,per row in unit,Lower plotting or acceptance limit applying to this observation.,96
+figures_data/figure_pn_profiles.csv,258,10,upper_limit,per row in unit,Upper plotting or acceptance limit applying to this observation.,0
+figures_data/figure_pv_availability.csv,192,1,scenario,identifier,Representative-day scenario identifier.,0
+figures_data/figure_pv_availability.csv,192,2,season,category,Season of the representative day or calendar observation.,0
+figures_data/figure_pv_availability.csv,192,3,light_class,category,High- or low-irradiance class of the representative PV day.,0
+figures_data/figure_pv_availability.csv,192,4,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+figures_data/figure_pv_availability.csv,192,5,value,per row in unit,"Physical, economic, or model value for the row.",0
+figures_data/figure_pv_availability.csv,192,6,annual_weight_days,as recorded,Recorded annual weight days.,0
+figures_data/figure_tn_profiles.csv,336,1,panel,identifier,Panel in the source plot or supplementary plot.,0
+figures_data/figure_tn_profiles.csv,336,2,metric_id,identifier,Stable identifier of the physical or numerical metric.,0
+figures_data/figure_tn_profiles.csv,336,3,scenario,identifier,Representative-day scenario identifier.,0
+figures_data/figure_tn_profiles.csv,336,4,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+figures_data/figure_tn_profiles.csv,336,5,position,identifier,"Bus, pipe, station, or aggregate attached to the observation.",0
+figures_data/figure_tn_profiles.csv,336,6,value,per row in unit,"Physical, economic, or model value for the row.",0
+figures_data/figure_tn_profiles.csv,336,7,unit,unit label,Unit used for the numerical value in this row.,0
+figures_data/model_parameter_table.csv,81,1,category,category,Parameter type or subject.,0
+figures_data/model_parameter_table.csv,81,2,parameter,identifier,Model parameter or infrastructure decision identifier.,0
+figures_data/model_parameter_table.csv,81,3,label_zh,as recorded,Recorded label zh.,0
+figures_data/model_parameter_table.csv,81,4,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",57
+figures_data/model_parameter_table.csv,81,5,value,per row in unit,"Physical, economic, or model value for the row.",0
+figures_data/model_parameter_table.csv,81,6,unit,unit label,Unit used for the numerical value in this row.,0
+figures_data/model_parameter_table.csv,81,7,notes,text,"Explanation of any convention, caveat, or limit for the row.",71
+figures_data/road_parameters.csv,20,1,physical_road,road identifier,Bidirectional physical road identified by its two end nodes.,0
+figures_data/road_parameters.csv,20,2,from_node,node identifier,Start node of the physical road.,0
+figures_data/road_parameters.csv,20,3,to_node,node identifier,End node of the physical road.,0
+figures_data/road_parameters.csv,20,4,forward_bpr_arc,arc identifier,Road link carrying forward BPR travel cost.,0
+figures_data/road_parameters.csv,20,5,reverse_bpr_arc,arc identifier,Road link carrying reverse BPR travel cost.,0
+figures_data/road_parameters.csv,20,6,forward_through_arcs,arc identifiers,Directed arc sequence traversed in the forward direction.,0
+figures_data/road_parameters.csv,20,7,reverse_through_arcs,arc identifiers,Directed arc sequence traversed in the reverse direction.,0
+figures_data/road_parameters.csv,20,8,final_free_flow_min,min,Final free flow.,0
+figures_data/road_parameters.csv,20,9,final_capacity_100_veh_h_per_direction,100 veh/h per direction,Final capacity.,0
+figures_data/road_parameters.csv,20,10,original_free_flow_min,min,Original free flow.,0
+figures_data/road_parameters.csv,20,11,original_capacity_100_veh_h_per_direction,100 veh/h per direction,Original capacity.,0
+figures_data/road_parameters.csv,20,12,free_flow_difference_min,min,Free flow difference.,0
+figures_data/road_parameters.csv,20,13,capacity_difference_100_veh_h,100 veh/h per direction,Capacity difference.,0
+figures_data/road_parameters.csv,20,14,changed_fields,as recorded,Recorded changed fields.,18
+figures_data/tn_annual_avg_wait_hourly.csv,192,1,site,identifier,Candidate FCS or HRS site identifier.,0
+figures_data/tn_annual_avg_wait_hourly.csv,192,2,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+figures_data/tn_annual_avg_wait_hourly.csv,192,3,built,Boolean,Whether the infrastructure site is built.,0
+figures_data/tn_annual_avg_wait_hourly.csv,192,4,annual_average_wait_min,min,Annual average wait.,24
+figures_data/tn_annual_avg_wait_hourly.csv,192,5,weighted_service_flow_veh_per_year,veh/year,Service flow accumulated with the annual scenario weights.,0
+figures_data/tn_annual_avg_wait_hourly.csv,192,6,weighted_wait_sum_min_veh_per_year,min veh/year,Waiting minutes times the sum of scenario-weighted service counts.,0
+figures_data/tn_annual_avg_wait_hourly.csv,192,7,negative_flow_scenarios,count,Number of scenarios with negative signed flow residue for this station-hour.,0
+figures_data/tn_annual_avg_wait_hourly.csv,192,8,definition_status,category,Whether the weighted waiting statistic is defined or affected by numerical residue.,0
+figures_data/traffic_distribution.csv,28,1,row_type,category,Whether the row describes a period aggregate or an individual hour.,0
+figures_data/traffic_distribution.csv,28,2,period,category,Intraday demand period.,0
+figures_data/traffic_distribution.csv,28,3,hour_label,time label,Clock-hour or interval label in the archived grouping.,0
+figures_data/traffic_distribution.csv,28,4,clock_hours_0based,hour indices,Comma-separated zero-based clock hours included in the row.,0
+figures_data/traffic_distribution.csv,28,5,archive_hours_1based,hour indices,Comma-separated one-based model hours included in the row.,0
+figures_data/traffic_distribution.csv,28,6,hourly_bins,count,Number of hourly bins represented by the record.,0
+figures_data/traffic_distribution.csv,28,7,EV_trips,veh per hourly bin or period,Number of ev trips.,0
+figures_data/traffic_distribution.csv,28,8,HV_trips,veh per hourly bin or period,Number of hv trips.,0
+figures_data/traffic_distribution.csv,28,9,GV_type_trips,veh per hourly bin or period,Number of gv type trips.,0
+figures_data/traffic_distribution.csv,28,10,all_trips,veh per hourly bin or period,Number of all trips.,0
+figures_data/traffic_distribution.csv,28,11,EV_share_of_class_day_pct,%,Ev share of class day.,0
+figures_data/traffic_distribution.csv,28,12,HV_share_of_class_day_pct,%,Hv share of class day.,0
+figures_data/traffic_distribution.csv,28,13,GV_type_share_of_class_day_pct,%,Gv type share of class day.,0
+figures_data/traffic_distribution.csv,28,14,all_share_of_day_pct,%,All share of day.,0
+figures_data/traffic_distribution.csv,28,15,original_table_II_pct,%,Corresponding percentage in the original four-period traffic profile.,24
+figures_data/traffic_distribution.csv,28,16,all_difference_vs_original_pp,percentage points,All difference vs original.,24
+figures_data/traffic_distribution.csv,28,17,EV_difference_vs_original_pp,percentage points,Ev difference vs original.,24
+figures_data/traffic_distribution.csv,28,18,HV_difference_vs_original_pp,percentage points,Hv difference vs original.,24
+figures_data/traffic_distribution.csv,28,19,GV_type_difference_vs_original_pp,percentage points,Gv type difference vs original.,24
+results/algorithm/convergence_v6i.csv,27,1,master_call,index,"Master solve index, with index 0 reserved for initialization.",0
+results/algorithm/convergence_v6i.csv,27,2,candidate_number,index,Candidate evaluation index.,2
+results/algorithm/convergence_v6i.csv,27,3,point_role,category,Role of the point in the decomposition history.,0
+results/algorithm/convergence_v6i.csv,27,4,integer_vector,JSON array,"Master investment vector in block order b_fcs, b_hrs, n_fcs, n_hrs, with four site entries per block.",0
+results/algorithm/convergence_v6i.csv,27,5,economic_calls,count,Number of economic calls.,0
+results/algorithm/convergence_v6i.csv,27,6,conditional_reviews,count,Number of conditional reviews within this evaluation.,0
+results/algorithm/convergence_v6i.csv,27,7,evidence_status,category or JSON array,Supporting evidence or cut classification.,0
+results/algorithm/convergence_v6i.csv,27,8,LB_USD_year,USD/year,Lb.,1
+results/algorithm/convergence_v6i.csv,27,9,UB_USD_year,USD/year,Ub.,0
+results/algorithm/convergence_v6i.csv,27,10,absolute_gap_USD_year,USD/year,Absolute gap.,1
+results/algorithm/convergence_v6i.csv,27,11,relative_gap,fraction,"Relative optimization gap, reported as a fraction.",1
+results/algorithm/convergence_v6i.csv,27,12,economic_cuts_cumulative,count,Cumulative economic cuts in the run.,0
+results/algorithm/convergence_v6i.csv,27,13,ray_cuts_cumulative,count,Cumulative ray-based feasibility cuts in the run.,0
+results/algorithm/convergence_v6i.csv,27,14,joint_optimizer_calls_cumulative,as recorded,Recorded joint optimizer calls cumulative.,0
+results/algorithm/convergence_v6i.csv,27,15,elapsed_cumulative_s,s,Elapsed cumulative.,1
+results/algorithm/performance_runs.csv,6,1,run,identifier,Benchmark run or stochastic replicate identifier.,0
+results/algorithm/performance_runs.csv,6,2,case,case label,Experiment or planning case identifier.,0
+results/algorithm/performance_runs.csv,6,3,algorithm,category,Algorithm applied to the instance.,0
+results/algorithm/performance_runs.csv,6,4,model,category,Model variant for this run.,5
+results/algorithm/performance_runs.csv,6,5,model_id,identifier,Mathematical formulation identifier.,0
+results/algorithm/performance_runs.csv,6,6,paths,count,Number of candidate traffic paths in the instance.,0
+results/algorithm/performance_runs.csv,6,7,ods,count,Number of directed origin-destination pairs.,0
+results/algorithm/performance_runs.csv,6,8,scenarios,count,Number of scenarios in the instance.,0
+results/algorithm/performance_runs.csv,6,9,terminal_status,category,Recorded terminal status.,0
+results/algorithm/performance_runs.csv,6,10,native_UB_USD_year,USD/year,Native ub.,4
+results/algorithm/performance_runs.csv,6,11,accepted_J_USD_year,USD/year,Accepted j.,1
+results/algorithm/performance_runs.csv,6,12,own_LB_USD_year,USD/year,Own lb.,0
+results/algorithm/performance_runs.csv,6,13,gap_rel,fraction,Relative optimization gap.,0
+results/algorithm/performance_runs.csv,6,14,gap_context,text,Basis and scope of the reported optimization gap.,0
+results/algorithm/performance_runs.csv,6,15,accepted_J_minus_LB_USD_year,USD/year,Accepted j minus lb.,2
+results/algorithm/performance_runs.csv,6,16,total_search_wall_s,s,Total search wall.,0
+results/algorithm/performance_runs.csv,6,17,additional_validation_wall_s,s,Additional validation wall.,4
+results/algorithm/performance_runs.csv,6,18,sum_documented_phases_s,s,Sum documented phases.,5
+results/algorithm/performance_runs.csv,6,19,build_s,s,Build.,2
+results/algorithm/performance_runs.csv,6,20,first_compile_s,s,First compile.,3
+results/algorithm/performance_runs.csv,6,21,native_mosek_s,s,Native mosek.,1
+results/algorithm/performance_runs.csv,6,22,optimizer_call_wall_s,s,Optimizer call wall.,4
+results/algorithm/performance_runs.csv,6,23,formal_MICP_calls,count,Number of formal micp calls.,4
+results/algorithm/performance_runs.csv,6,24,separate_fixed_scenario_calls,count,Number of separate fixed scenario calls.,4
+results/algorithm/performance_runs.csv,6,25,branch_nodes,count,Number of branch nodes.,4
+results/algorithm/performance_runs.csv,6,26,original_operating_and_shared_scalars,count,Number of original operating and shared scalars.,4
+results/algorithm/performance_runs.csv,6,27,original_total_scalars,count,Number of original total scalars.,4
+results/algorithm/performance_runs.csv,6,28,original_scalar_equalities,count,Number of original scalar equalities.,2
+results/algorithm/performance_runs.csv,6,29,original_scalar_inequalities,count,Number of original scalar inequalities.,2
+results/algorithm/performance_runs.csv,6,30,original_plan_integers,count,Number of original plan integers.,1
+results/algorithm/performance_runs.csv,6,31,SOC_count,count,Number of second-order cone expressions.,3
+results/algorithm/performance_runs.csv,6,32,exponential_cones,count,Number of exponential cones.,3
+results/algorithm/performance_runs.csv,6,33,native_scalar_variables,count,Number of native scalar variables.,2
+results/algorithm/performance_runs.csv,6,34,native_rows,count,Number of native rows.,2
+results/algorithm/performance_runs.csv,6,35,native_cones,count,Number of native cones.,2
+results/algorithm/performance_runs.csv,6,36,native_integers,count,Number of native integers.,2
+results/algorithm/performance_runs.csv,6,37,gate_note,as recorded,Recorded gate note.,0
+results/algorithm/performance_runs.csv,6,38,successful_session_wall_s,s,Successful session wall.,5
+results/algorithm/performance_runs.csv,6,39,initial_interrupted_stage_s,s,Initial interrupted stage.,5
+results/algorithm/performance_runs.csv,6,40,validation_time_included_s,s,Validation time included.,5
+results/algorithm/performance_runs.csv,6,41,master_native_runtime_s,s,Master native runtime.,4
+results/algorithm/performance_runs.csv,6,42,master_wall_s,s,Master wall.,2
+results/algorithm/performance_runs.csv,6,43,master_time_definition,as recorded,Recorded master time definition.,2
+results/algorithm/performance_runs.csv,6,44,economic_wall_s,s,Economic wall.,2
+results/algorithm/performance_runs.csv,6,45,master_calls,count,Number of master calls.,3
+results/algorithm/performance_runs.csv,6,46,candidates,count,Number of evaluated candidate plans.,2
+results/algorithm/performance_runs.csv,6,47,economic_calls,count,Number of economic calls.,2
+results/algorithm/performance_runs.csv,6,48,restoration_calls,count,Number of restoration calls.,2
+results/algorithm/performance_runs.csv,6,49,economic_cuts,count,Number of economic cuts.,3
+results/algorithm/performance_runs.csv,6,50,ray_cuts,count,Number of ray cuts.,4
+results/algorithm/performance_runs.csv,6,51,restoration_cuts,count,Number of restoration cuts.,4
+results/algorithm/performance_runs.csv,6,52,original_expression_rows,count,Number of original expression rows.,4
+results/algorithm/performance_runs.csv,6,53,master_variables,count,Number of master variables.,2
+results/algorithm/performance_runs.csv,6,54,master_final_rows,count,Number of master final rows.,2
+results/algorithm/performance_runs.csv,6,55,native_mosek_timed_calls,count,Number of native mosek timed calls.,5
+results/algorithm/performance_runs.csv,6,56,restoration_wall_s,s,Restoration wall.,4
+results/algorithm/performance_runs.csv,6,57,other_wall_s,s,Other wall.,4
+results/algorithm/performance_runs.csv,6,58,standalone_diagnostics,JSON or text,Archived standalone diagnostics.,5
+results/algorithm/performance_runs.csv,6,59,feasibility_cuts,count,Number of feasibility cuts.,5
+results/algorithm/performance_runs.csv,6,60,quarantined_cuts,count,Number of quarantined cuts.,5
+results/algorithm/pso_runs.csv,6,1,run,identifier,Benchmark run or stochastic replicate identifier.,0
+results/algorithm/pso_runs.csv,6,2,evidence_class,category,"Whether the record is a completed benchmark, partial checkpoint summary, or synthetic test.",0
+results/algorithm/pso_runs.csv,6,3,algorithm,category,Algorithm applied to the instance.,0
+results/algorithm/pso_runs.csv,6,4,seed,integer,Random seed used by the heuristic.,0
+results/algorithm/pso_runs.csv,6,5,model_id,identifier,Mathematical formulation identifier.,0
+results/algorithm/pso_runs.csv,6,6,case,case label,Experiment or planning case identifier.,0
+results/algorithm/pso_runs.csv,6,7,paths,count,Number of candidate traffic paths in the instance.,0
+results/algorithm/pso_runs.csv,6,8,scenarios,count,Number of scenarios in the instance.,0
+results/algorithm/pso_runs.csv,6,9,season_profile,identifier,PV season/day label used for the benchmark.,0
+results/algorithm/pso_runs.csv,6,10,representative_days,days/year,Total annual weight of the modeled representative day or days.,0
+results/algorithm/pso_runs.csv,6,11,evaluator,category,Method used to evaluate a candidate.,0
+results/algorithm/pso_runs.csv,6,12,configured_updates,count,Configured maximum heuristic updates.,0
+results/algorithm/pso_runs.csv,6,13,completed_iteration,count,Last heuristic update reached.,0
+results/algorithm/pso_runs.csv,6,14,termination,category,Recorded algorithm termination reason.,0
+results/algorithm/pso_runs.csv,6,15,termination_rule,text,Rule used to stop the search.,0
+results/algorithm/pso_runs.csv,6,16,population,count,Number of candidate particles in the heuristic population.,0
+results/algorithm/pso_runs.csv,6,17,inertia_start,particle-swarm coefficient,Initial coefficient on retained particle velocity.,0
+results/algorithm/pso_runs.csv,6,18,inertia_end,particle-swarm coefficient,Final coefficient on retained particle velocity.,0
+results/algorithm/pso_runs.csv,6,19,cognitive,particle-swarm coefficient,Coefficient on movement toward each particle's best position.,0
+results/algorithm/pso_runs.csv,6,20,social,particle-swarm coefficient,Coefficient on movement toward the swarm's best position.,0
+results/algorithm/pso_runs.csv,6,21,velocity_fraction,fraction,Recorded velocity fraction.,0
+results/algorithm/pso_runs.csv,6,22,use_ga,Boolean,Whether genetic operators were enabled for the run.,0
+results/algorithm/pso_runs.csv,6,23,ga_fraction,fraction,Recorded ga fraction.,0
+results/algorithm/pso_runs.csv,6,24,crossover_probability,fraction,Recorded crossover probability.,0
+results/algorithm/pso_runs.csv,6,25,mutation_probability,fraction,Recorded mutation probability.,0
+results/algorithm/pso_runs.csv,6,26,tournament_size,count,Number of competitors in each genetic-algorithm tournament.,0
+results/algorithm/pso_runs.csv,6,27,coverage_aware_initialization,Boolean,Whether the initial heuristic population accounts for service coverage.,0
+results/algorithm/pso_runs.csv,6,28,solver_threads,count,Configured solver thread count.,0
+results/algorithm/pso_runs.csv,6,29,solver_time_limit_s,s,Solver time limit.,0
+results/algorithm/pso_runs.csv,6,30,best_J_USD_year,USD/year,Best j.,0
+results/algorithm/pso_runs.csv,6,31,search_wall_s,s,Search wall.,0
+results/algorithm/pso_runs.csv,6,32,requests,count,"Candidate-evaluation requests, including cache hits.",0
+results/algorithm/pso_runs.csv,6,33,unique_candidates,count,Distinct plans submitted for evaluation.,0
+results/algorithm/pso_runs.csv,6,34,unique_accepted,count,Distinct plans with accepted evaluations.,0
+results/algorithm/pso_runs.csv,6,35,unique_unaccepted,count,Distinct plans without accepted evaluations.,0
+results/algorithm/pso_runs.csv,6,36,unique_with_native_infeas_certificate,count,Distinct plans with an archived infeasibility certificate.,0
+results/algorithm/pso_runs.csv,6,37,unaccepted_other_statuses_json,JSON or text,Archived unaccepted other statuses json.,0
+results/algorithm/pso_runs.csv,6,38,native_optimizer_calls,count,Number of native optimizer calls.,0
+results/algorithm/pso_runs.csv,6,39,recorded_candidate_cache_rows,count,Number of recorded candidate cache rows.,0
+results/algorithm/pso_runs.csv,6,40,original_conic_primal_saved,Boolean,Whether the stated run archived its conic primal for verification.,0
+results/algorithm/pso_runs.csv,6,41,post_search_audit_s,s,Post search audit.,0
+results/algorithm/pso_runs.csv,6,42,validation_conic_solves,count,Number of conic solves used to validate the selected solution.,0
+results/algorithm/pso_runs.csv,6,43,AC_converged_24,Boolean,Whether the AC power flow converged for all 24 hours.,0
+results/algorithm/pso_runs.csv,6,44,AC_voltage_lower_status,category,Recorded AC voltage lower status.,0
+results/algorithm/pso_runs.csv,6,45,HN_strict_input,Boolean or acceptance label,Outcome of the strict hydrogen-network input check.,0
+results/algorithm/pso_runs.csv,6,46,Wardrop_strict_pass,Boolean,Whether the stated Wardrop equilibrium check met its strict acceptance threshold.,0
+results/algorithm/pso_runs.csv,6,47,archived_SOC_absolute_gap_pu2,p.u.^2,Archived soc absolute gap.,0
+results/algorithm/pso_runs.csv,6,48,archived_Gan_label,category,Recorded archived gan label.,0
+results/algorithm/pso_runs.csv,6,49,minus_B1_monolithic_native_incumbent_USD_year,USD/year,Minus b1 monolithic native incumbent.,0
+results/algorithm/pso_runs.csv,6,50,relative_to_B1_monolithic_native_incumbent_fraction,fraction,Recorded relative to b1 monolithic native incumbent fraction.,0
+results/algorithm/pso_runs.csv,6,51,minus_B1_V6K_GBD_accepted_USD_year,USD/year,Minus b1 v6k gbd accepted.,0
+results/algorithm/pso_runs.csv,6,52,relative_to_B1_V6K_GBD_accepted_fraction,fraction,Recorded relative to b1 v6k gbd accepted fraction.,0
+results/algorithm/pso_runs.csv,6,53,minus_B1_V6A_GBD_accepted_USD_year,USD/year,Minus b1 v6a gbd accepted.,0
+results/algorithm/pso_runs.csv,6,54,relative_to_B1_V6A_GBD_accepted_fraction,fraction,Recorded relative to b1 v6a gbd accepted fraction.,0
+results/algorithm/pso_runs.csv,6,55,b_fcs_1,0/1,FCS build indicator at candidate site 1.,0
+results/algorithm/pso_runs.csv,6,56,b_fcs_2,0/1,FCS build indicator at candidate site 2.,0
+results/algorithm/pso_runs.csv,6,57,b_fcs_3,0/1,FCS build indicator at candidate site 3.,0
+results/algorithm/pso_runs.csv,6,58,b_fcs_4,0/1,FCS build indicator at candidate site 4.,0
+results/algorithm/pso_runs.csv,6,59,b_hrs_1,0/1,HRS build indicator at candidate site 1.,0
+results/algorithm/pso_runs.csv,6,60,b_hrs_2,0/1,HRS build indicator at candidate site 2.,0
+results/algorithm/pso_runs.csv,6,61,b_hrs_3,0/1,HRS build indicator at candidate site 3.,0
+results/algorithm/pso_runs.csv,6,62,b_hrs_4,0/1,HRS build indicator at candidate site 4.,0
+results/algorithm/pso_runs.csv,6,63,n_fcs_1,count,Installed FCS device count at candidate site 1.,0
+results/algorithm/pso_runs.csv,6,64,n_fcs_2,count,Installed FCS device count at candidate site 2.,0
+results/algorithm/pso_runs.csv,6,65,n_fcs_3,count,Installed FCS device count at candidate site 3.,0
+results/algorithm/pso_runs.csv,6,66,n_fcs_4,count,Installed FCS device count at candidate site 4.,0
+results/algorithm/pso_runs.csv,6,67,n_hrs_1,count,Installed HRS device count at candidate site 1.,0
+results/algorithm/pso_runs.csv,6,68,n_hrs_2,count,Installed HRS device count at candidate site 2.,0
+results/algorithm/pso_runs.csv,6,69,n_hrs_3,count,Installed HRS device count at candidate site 3.,0
+results/algorithm/pso_runs.csv,6,70,n_hrs_4,count,Installed HRS device count at candidate site 4.,0
+results/algorithm/pso_runs.csv,6,71,pv_mw_1,MW,Installed PV capacity at candidate site 1.,0
+results/algorithm/pso_runs.csv,6,72,pv_mw_2,MW,Installed PV capacity at candidate site 2.,0
+results/algorithm/pso_runs.csv,6,73,pv_mw_3,MW,Installed PV capacity at candidate site 3.,0
+results/algorithm/pso_runs.csv,6,74,pv_mw_4,MW,Installed PV capacity at candidate site 4.,0
+results/algorithm/pso_runs.csv,6,75,ess_mwh_1,MWh,Installed ESS energy capacity at candidate site 1.,0
+results/algorithm/pso_runs.csv,6,76,ess_mwh_2,MWh,Installed ESS energy capacity at candidate site 2.,0
+results/algorithm/pso_runs.csv,6,77,ess_mwh_3,MWh,Installed ESS energy capacity at candidate site 3.,0
+results/algorithm/pso_runs.csv,6,78,ess_mwh_4,MWh,Installed ESS energy capacity at candidate site 4.,0
+results/operation/final_plan_profiles.csv,192,1,scenario,identifier,Representative-day scenario identifier.,0
+results/operation/final_plan_profiles.csv,192,2,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+results/operation/final_plan_profiles.csv,192,3,hour_start_0based,hour index,Start hour h-1 of the one-hour interval.,0
+results/operation/final_plan_profiles.csv,192,4,scenario_weight_days_per_year,days/year,Number of days per year represented by this scenario.,0
+results/operation/final_plan_profiles.csv,192,5,pv_capacity_factor,fraction,PV power divided by installed PV capacity.,0
+results/operation/final_plan_profiles.csv,192,6,p2h_electrolysis_mw,MW,P2h electrolysis.,0
+results/operation/final_plan_profiles.csv,192,7,p2h_output_compression_mw,MW,P2h output compression.,0
+results/operation/final_plan_profiles.csv,192,8,p2h_total_electric_load_mw,MW,P2h total electric load.,0
+results/operation/final_plan_profiles.csv,192,9,p2h_kg_h,kg/h,P2h.,0
+results/operation/final_plan_profiles.csv,192,10,hn_external_kg_h,kg/h,Hn external.,0
+results/operation/final_plan_profiles.csv,192,11,hn_inventory_estimated_kg,kg,Hn inventory estimated.,0
+results/operation/final_plan_profiles.csv,192,12,socp_line1_current_a,A,Socp line1 current.,0
+results/operation/final_plan_profiles.csv,192,13,socp_line1_loading_pct,%,Socp line1 loading.,0
+results/operation/final_plan_profiles.csv,192,14,ac_line1_current_a,A,Ac line1 current.,0
+results/operation/final_plan_profiles.csv,192,15,ac_line1_loading_pct,%,Ac line1 loading.,0
+results/operation/final_plan_profiles.csv,192,16,socp_substation_mva,MVA,Socp substation.,0
+results/operation/final_plan_profiles.csv,192,17,socp_substation_loading_pct,%,Socp substation loading.,0
+results/operation/final_plan_profiles.csv,192,18,ac_substation_mva,MVA,Ac substation.,0
+results/operation/final_plan_profiles.csv,192,19,ac_substation_loading_pct,%,Ac substation loading.,0
+results/operation/final_plan_profiles.csv,192,20,socp_grid_import_mw,MW,Socp grid import.,0
+results/operation/final_plan_profiles.csv,192,21,socp_grid_reactive_mvar,MVAr,Socp grid reactive.,0
+results/operation/final_plan_profiles.csv,192,22,ac_grid_import_mw,MW,Ac grid import.,0
+results/operation/final_plan_profiles.csv,192,23,ac_grid_reactive_mvar,MVAr,Ac grid reactive.,0
+results/operation/final_plan_profiles.csv,192,24,ac_converged,Boolean,Whether the independent AC power flow converged.,0
+results/operation/final_plan_profiles.csv,192,25,pv_available_mw,MW,Pv available.,0
+results/operation/final_plan_profiles.csv,192,26,pv_dispatched_mw,MW,Pv dispatched.,0
+results/operation/final_plan_profiles.csv,192,27,pv_curtailment_mw,MW,Pv curtailment.,0
+results/operation/final_plan_profiles.csv,192,28,socp_voltage_min_pu,p.u.,Socp voltage min.,0
+results/operation/final_plan_profiles.csv,192,29,socp_voltage_min_pu_position,node identifier,Node or bus at which the SOCP voltage min pu occurs.,0
+results/operation/final_plan_profiles.csv,192,30,socp_voltage_max_pu,p.u.,Socp voltage max.,0
+results/operation/final_plan_profiles.csv,192,31,socp_voltage_max_pu_position,node identifier,Node or bus at which the SOCP voltage max pu occurs.,0
+results/operation/final_plan_profiles.csv,192,32,ac_voltage_min_pu,p.u.,Ac voltage min.,0
+results/operation/final_plan_profiles.csv,192,33,ac_voltage_min_pu_position,node identifier,Node or bus at which the AC voltage min pu occurs.,0
+results/operation/final_plan_profiles.csv,192,34,ac_voltage_max_pu,p.u.,Ac voltage max.,0
+results/operation/final_plan_profiles.csv,192,35,ac_voltage_max_pu_position,node identifier,Node or bus at which the AC voltage max pu occurs.,0
+results/operation/final_plan_profiles.csv,192,36,hn_relaxed_pressure_min_barg,bar(g),Hn relaxed pressure min.,0
+results/operation/final_plan_profiles.csv,192,37,hn_relaxed_pressure_min_barg_position,node identifier,Node or bus at which the HN relaxed pressure min barg occurs.,0
+results/operation/final_plan_profiles.csv,192,38,hn_relaxed_pressure_max_barg,bar(g),Hn relaxed pressure max.,0
+results/operation/final_plan_profiles.csv,192,39,hn_relaxed_pressure_max_barg_position,node identifier,Node or bus at which the HN relaxed pressure max barg occurs.,0
+results/operation/final_plan_profiles.csv,192,40,hn_reconstructed_pressure_min_barg,bar(g),Hn reconstructed pressure min.,0
+results/operation/final_plan_profiles.csv,192,41,hn_reconstructed_pressure_min_barg_position,node identifier,Node or bus at which the HN reconstructed pressure min barg occurs.,0
+results/operation/final_plan_profiles.csv,192,42,hn_reconstructed_pressure_max_barg,bar(g),Hn reconstructed pressure max.,0
+results/operation/final_plan_profiles.csv,192,43,hn_reconstructed_pressure_max_barg_position,node identifier,Node or bus at which the HN reconstructed pressure max barg occurs.,0
+results/operation/final_plan_profiles.csv,192,44,hn_pipe_01_kg_h,kg/h,Signed mass flow through directed HN pipe 1.,0
+results/operation/final_plan_profiles.csv,192,45,hn_pipe_02_kg_h,kg/h,Signed mass flow through directed HN pipe 2.,0
+results/operation/final_plan_profiles.csv,192,46,hn_pipe_03_kg_h,kg/h,Signed mass flow through directed HN pipe 3.,0
+results/operation/final_plan_profiles.csv,192,47,hn_pipe_04_kg_h,kg/h,Signed mass flow through directed HN pipe 4.,0
+results/operation/final_plan_profiles.csv,192,48,hn_pipe_05_kg_h,kg/h,Signed mass flow through directed HN pipe 5.,0
+results/operation/final_plan_profiles.csv,192,49,hn_pipe_06_kg_h,kg/h,Signed mass flow through directed HN pipe 6.,0
+results/operation/final_plan_profiles.csv,192,50,hn_pipe_07_kg_h,kg/h,Signed mass flow through directed HN pipe 7.,0
+results/operation/final_plan_profiles.csv,192,51,hn_pipe_08_kg_h,kg/h,Signed mass flow through directed HN pipe 8.,0
+results/operation/final_plan_profiles.csv,192,52,hn_pipe_09_kg_h,kg/h,Signed mass flow through directed HN pipe 9.,0
+results/operation/final_plan_profiles.csv,192,53,hn_pipe_10_kg_h,kg/h,Signed mass flow through directed HN pipe 10.,0
+results/operation/final_plan_profiles.csv,192,54,hn_pipe_11_kg_h,kg/h,Signed mass flow through directed HN pipe 11.,0
+results/operation/final_plan_profiles.csv,192,55,hn_pipe_12_kg_h,kg/h,Signed mass flow through directed HN pipe 12.,0
+results/operation/final_plan_profiles.csv,192,56,hn_pipe_13_kg_h,kg/h,Signed mass flow through directed HN pipe 13.,0
+results/operation/final_plan_profiles.csv,192,57,hn_pipe_14_kg_h,kg/h,Signed mass flow through directed HN pipe 14.,0
+results/operation/final_plan_profiles.csv,192,58,hn_pipe_15_kg_h,kg/h,Signed mass flow through directed HN pipe 15.,0
+results/operation/final_plan_profiles.csv,192,59,hn_pipe_16_kg_h,kg/h,Signed mass flow through directed HN pipe 16.,0
+results/operation/final_plan_profiles.csv,192,60,hn_pipe_17_kg_h,kg/h,Signed mass flow through directed HN pipe 17.,0
+results/operation/final_plan_profiles.csv,192,61,hn_pipe_18_kg_h,kg/h,Signed mass flow through directed HN pipe 18.,0
+results/operation/final_plan_profiles.csv,192,62,hn_pipe_19_kg_h,kg/h,Signed mass flow through directed HN pipe 19.,0
+results/operation/final_plan_profiles.csv,192,63,F1_service_veh_h,veh/h,F1 aggregate vehicle service flow.,0
+results/operation/final_plan_profiles.csv,192,64,F1_utilization_pct,%,F1 service flow as a percentage of installed capacity.,0
+results/operation/final_plan_profiles.csv,192,65,F1_davidson_wait_min,min,"F1 Davidson waiting time, excluding base service time.",0
+results/operation/final_plan_profiles.csv,192,66,F2_service_veh_h,veh/h,F2 aggregate vehicle service flow.,0
+results/operation/final_plan_profiles.csv,192,67,F2_utilization_pct,%,F2 service flow as a percentage of installed capacity.,0
+results/operation/final_plan_profiles.csv,192,68,F2_davidson_wait_min,min,"F2 Davidson waiting time, excluding base service time.",0
+results/operation/final_plan_profiles.csv,192,69,F3_service_veh_h,veh/h,F3 aggregate vehicle service flow.,0
+results/operation/final_plan_profiles.csv,192,70,F3_utilization_pct,%,F3 service flow as a percentage of installed capacity.,0
+results/operation/final_plan_profiles.csv,192,71,F3_davidson_wait_min,min,"F3 Davidson waiting time, excluding base service time.",0
+results/operation/final_plan_profiles.csv,192,72,F4_service_veh_h,veh/h,F4 aggregate vehicle service flow.,0
+results/operation/final_plan_profiles.csv,192,73,F4_utilization_pct,%,F4 service flow as a percentage of installed capacity.,0
+results/operation/final_plan_profiles.csv,192,74,F4_davidson_wait_min,min,"F4 Davidson waiting time, excluding base service time.",0
+results/operation/final_plan_profiles.csv,192,75,fcs_total_service_veh_h,veh/h,Fcs total service.,0
+results/operation/final_plan_profiles.csv,192,76,H1_service_veh_h,veh/h,H1 aggregate vehicle service flow.,0
+results/operation/final_plan_profiles.csv,192,77,H1_dispenser_kg_h,kg/h,H1 signed hydrogen dispensing rate.,0
+results/operation/final_plan_profiles.csv,192,78,H2_service_veh_h,veh/h,H2 aggregate vehicle service flow.,0
+results/operation/final_plan_profiles.csv,192,79,H2_utilization_pct,%,H2 service flow as a percentage of installed capacity.,0
+results/operation/final_plan_profiles.csv,192,80,H2_davidson_wait_min,min,"H2 Davidson waiting time, excluding base service time.",0
+results/operation/final_plan_profiles.csv,192,81,H2_dispenser_kg_h,kg/h,H2 signed hydrogen dispensing rate.,0
+results/operation/final_plan_profiles.csv,192,82,H3_service_veh_h,veh/h,H3 aggregate vehicle service flow.,0
+results/operation/final_plan_profiles.csv,192,83,H3_utilization_pct,%,H3 service flow as a percentage of installed capacity.,0
+results/operation/final_plan_profiles.csv,192,84,H3_davidson_wait_min,min,"H3 Davidson waiting time, excluding base service time.",0
+results/operation/final_plan_profiles.csv,192,85,H3_dispenser_kg_h,kg/h,H3 signed hydrogen dispensing rate.,0
+results/operation/final_plan_profiles.csv,192,86,H4_service_veh_h,veh/h,H4 aggregate vehicle service flow.,0
+results/operation/final_plan_profiles.csv,192,87,H4_utilization_pct,%,H4 service flow as a percentage of installed capacity.,0
+results/operation/final_plan_profiles.csv,192,88,H4_davidson_wait_min,min,"H4 Davidson waiting time, excluding base service time.",0
+results/operation/final_plan_profiles.csv,192,89,H4_dispenser_kg_h,kg/h,H4 signed hydrogen dispensing rate.,0
+results/operation/final_plan_profiles.csv,192,90,hrs_total_service_veh_h,veh/h,Hrs total service.,0
+results/operation/operating_extrema.csv,23,1,metric_id,identifier,Stable identifier of the physical or numerical metric.,0
+results/operation/operating_extrema.csv,23,2,metric,text,Display label of the summarized metric.,0
+results/operation/operating_extrema.csv,23,3,value,per row in unit,"Physical, economic, or model value for the row.",1
+results/operation/operating_extrema.csv,23,4,unit,unit label,Unit used for the numerical value in this row.,0
+results/operation/operating_extrema.csv,23,5,scenario,identifier,Representative-day scenario identifier.,0
+results/operation/operating_extrema.csv,23,6,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",8
+results/operation/operating_extrema.csv,23,7,location,identifier,Identifier or label for location.,0
+results/operation/operating_extrema.csv,23,8,note,text,"Explanation of any convention, caveat, or limit for the row.",6
+results/operation/spring_high_tn_station_hourly.csv,192,1,scenario,identifier,Representative-day scenario identifier.,0
+results/operation/spring_high_tn_station_hourly.csv,192,2,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+results/operation/spring_high_tn_station_hourly.csv,192,3,hour_start_0based,hour index,Start hour h-1 of the one-hour interval.,0
+results/operation/spring_high_tn_station_hourly.csv,192,4,scenario_weight_days_per_year,days/year,Number of days per year represented by this scenario.,0
+results/operation/spring_high_tn_station_hourly.csv,192,5,site,identifier,Candidate FCS or HRS site identifier.,0
+results/operation/spring_high_tn_station_hourly.csv,192,6,site_type,category,"Station type, either FCS or HRS.",0
+results/operation/spring_high_tn_station_hourly.csv,192,7,built,Boolean,Whether the infrastructure site is built.,0
+results/operation/spring_high_tn_station_hourly.csv,192,8,units,count,Installed number of compatible charging or dispensing devices.,0
+results/operation/spring_high_tn_station_hourly.csv,192,9,unit_service_rate_veh_h,veh/h,Unit service rate.,0
+results/operation/spring_high_tn_station_hourly.csv,192,10,capacity_veh_h,veh/h,Capacity.,0
+results/operation/spring_high_tn_station_hourly.csv,192,11,base_service_min,min,Base service.,0
+results/operation/spring_high_tn_station_hourly.csv,192,12,arc_1,identifier,Identifier or label for arc 1.,0
+results/operation/spring_high_tn_station_hourly.csv,192,13,arc_2,identifier,Identifier or label for arc 2.,0
+results/operation/spring_high_tn_station_hourly.csv,192,14,service_flow_veh_h,veh/h,Service flow.,0
+results/operation/spring_high_tn_station_hourly.csv,192,15,utilization_pct,%,Utilization.,24
+results/operation/spring_high_tn_station_hourly.csv,192,16,davidson_wait_min,min,Davidson wait.,24
+results/operation/spring_high_tn_station_hourly.csv,192,17,total_station_time_min,min,Total station time.,24
+results/operation/tn_station_hourly.csv,1536,1,scenario,identifier,Representative-day scenario identifier.,0
+results/operation/tn_station_hourly.csv,1536,2,hour_1based,hour index,"One-based model hour h for the interval [h-1, h).",0
+results/operation/tn_station_hourly.csv,1536,3,hour_start_0based,hour index,Start hour h-1 of the one-hour interval.,0
+results/operation/tn_station_hourly.csv,1536,4,scenario_weight_days_per_year,days/year,Number of days per year represented by this scenario.,0
+results/operation/tn_station_hourly.csv,1536,5,site,identifier,Candidate FCS or HRS site identifier.,0
+results/operation/tn_station_hourly.csv,1536,6,site_type,category,"Station type, either FCS or HRS.",0
+results/operation/tn_station_hourly.csv,1536,7,built,Boolean,Whether the infrastructure site is built.,0
+results/operation/tn_station_hourly.csv,1536,8,units,count,Installed number of compatible charging or dispensing devices.,0
+results/operation/tn_station_hourly.csv,1536,9,unit_service_rate_veh_h,veh/h,Unit service rate.,0
+results/operation/tn_station_hourly.csv,1536,10,capacity_veh_h,veh/h,Capacity.,0
+results/operation/tn_station_hourly.csv,1536,11,base_service_min,min,Base service.,0
+results/operation/tn_station_hourly.csv,1536,12,arc_1,identifier,Identifier or label for arc 1.,0
+results/operation/tn_station_hourly.csv,1536,13,arc_2,identifier,Identifier or label for arc 2.,0
+results/operation/tn_station_hourly.csv,1536,14,service_flow_veh_h,veh/h,Service flow.,0
+results/operation/tn_station_hourly.csv,1536,15,utilization_pct,%,Utilization.,192
+results/operation/tn_station_hourly.csv,1536,16,davidson_wait_min,min,Davidson wait.,192
+results/operation/tn_station_hourly.csv,1536,17,total_station_time_min,min,Total station time.,192
+results/out_of_sample/oos_daily.csv,365,1,date,ISO 8601 date,Calendar day in fixed Central European Time (UTC+01:00).,0
+results/out_of_sample/oos_daily.csv,365,2,season,category,Season of the representative day or calendar observation.,0
+results/out_of_sample/oos_daily.csv,365,3,regular_status,category,Recorded regular status.,0
+results/out_of_sample/oos_daily.csv,365,4,regular_native_solution_status,category,Recorded regular native solution status.,0
+results/out_of_sample/oos_daily.csv,365,5,regular_native_problem_status,category,Recorded regular native problem status.,0
+results/out_of_sample/oos_daily.csv,365,6,regular_acceptance_status,category,Recorded regular acceptance status.,0
+results/out_of_sample/oos_daily.csv,365,7,review_trigger,category,"Condition that triggered a review, when a review occurred.",281
+results/out_of_sample/oos_daily.csv,365,8,review_status,category,Recorded review status.,281
+results/out_of_sample/oos_daily.csv,365,9,review_native_solution_status,category,Recorded review native solution status.,281
+results/out_of_sample/oos_daily.csv,365,10,review_native_problem_status,category,Recorded review native problem status.,281
+results/out_of_sample/oos_daily.csv,365,11,review_acceptance_status,category,Recorded review acceptance status.,281
+results/out_of_sample/oos_daily.csv,365,12,classification,category,Final daily feasibility or numerical-acceptance classification.,0
+results/out_of_sample/oos_daily.csv,365,13,acceptance_status,category,Recorded acceptance status.,0
+results/out_of_sample/oos_daily.csv,365,14,math_primal_pass,Boolean,Whether the documented numerical primal-feasibility check passed.,0
+results/out_of_sample/oos_daily.csv,365,15,reason,text,Reason for the recorded acceptance outcome.,364
+results/out_of_sample/oos_daily.csv,365,16,Q_daily_usd,USD/day,"Daily operating objective, including the traffic potential cost.",1
+results/out_of_sample/oos_daily.csv,365,17,SC_daily_usd,USD/day,Daily realized social operating costs.,1
+results/out_of_sample/oos_daily.csv,365,18,grid_electricity_mwh,MWh,Grid electricity.,1
+results/out_of_sample/oos_daily.csv,365,19,h2_import_kg,kg,H2 import.,1
+results/out_of_sample/oos_daily.csv,365,20,p2h_electrolysis_mwh,MWh,P2h electrolysis.,1
+results/out_of_sample/oos_daily.csv,365,21,p2h_compression_mwh,MWh,P2h compression.,1
+results/out_of_sample/oos_daily.csv,365,22,p2h_total_mwh,MWh,P2h total.,1
+results/out_of_sample/oos_daily.csv,365,23,pv_available_mwh,MWh,Pv available.,1
+results/out_of_sample/oos_daily.csv,365,24,pv_curtailment_mwh,MWh,Pv curtailment.,1
+results/out_of_sample/oos_daily.csv,365,25,fcs_max_utilization_pct,%,Fcs max utilization.,1
+results/out_of_sample/oos_daily.csv,365,26,hrs_max_utilization_pct,%,Hrs max utilization.,1
+results/out_of_sample/oos_daily.csv,365,27,socp_line1_peak_pct,%,Socp line1 peak.,1
+results/out_of_sample/oos_daily.csv,365,28,socp_substation_peak_pct,%,Socp substation peak.,1
+results/out_of_sample/oos_daily.csv,365,29,failed_service_arc_diagnostics,JSON or text,Archived failed service arc diagnostics.,364
+results/out_of_sample/oos_daily.csv,365,30,regular_actual_optimize_calls,count,Number of regular actual optimize calls.,0
+results/out_of_sample/oos_daily.csv,365,31,review_actual_optimize_calls,count,Number of review actual optimize calls.,281
+results/out_of_sample/oos_daily.csv,365,32,review_attempted,Boolean,Whether a conditional review solve was attempted for this date.,0
+results/out_of_sample/oos_validation.csv,8,1,phase,identifier,Evaluation phase in the fixed-plan replay.,0
+results/out_of_sample/oos_validation.csv,8,2,label,identifier,Identifier or label for label.,0
+results/out_of_sample/oos_validation.csv,8,3,cvxpy_status,category,Recorded cvxpy status.,0
+results/out_of_sample/oos_validation.csv,8,4,native_termination_code,category,Terminal reason returned by the numerical optimizer.,0
+results/out_of_sample/oos_validation.csv,8,5,native_problem_status,category,Recorded native problem status.,0
+results/out_of_sample/oos_validation.csv,8,6,native_solution_status,category,Recorded native solution status.,0
+results/out_of_sample/oos_validation.csv,8,7,native_optimizer_s,s,Native optimizer.,0
+results/out_of_sample/oos_validation.csv,8,8,actual_optimize_calls,count,Number of actual optimize calls.,0
+results/out_of_sample/oos_validation.csv,8,9,acceptance_status,category,Recorded acceptance status.,0
+results/out_of_sample/oos_validation.csv,8,10,raw_source_pass,Boolean,Whether the archived raw-solution check passed.,0
+results/out_of_sample/oos_validation.csv,8,11,math_primal_pass,Boolean,Whether the documented numerical primal-feasibility check passed.,0
+results/out_of_sample/oos_validation.csv,8,12,Q_daily_usd,USD/day,"Daily operating objective, including the traffic potential cost.",1
+results/out_of_sample/oos_validation.csv,8,13,SC_daily_usd,USD/day,Daily realized social operating costs.,1
+results/out_of_sample/oos_validation.csv,8,14,grid_electricity_mwh,MWh,Grid electricity.,1
+results/out_of_sample/oos_validation.csv,8,15,grid_peak_mw,MW,Grid peak.,1
+results/out_of_sample/oos_validation.csv,8,16,h2_import_kg,kg,H2 import.,1
+results/out_of_sample/oos_validation.csv,8,17,h2_import_peak_kg_h,kg/h,H2 import peak.,1
+results/out_of_sample/oos_validation.csv,8,18,p2h_electrolysis_mwh,MWh,P2h electrolysis.,1
+results/out_of_sample/oos_validation.csv,8,19,p2h_compression_mwh,MWh,P2h compression.,1
+results/out_of_sample/oos_validation.csv,8,20,p2h_total_mwh,MWh,P2h total.,1
+results/out_of_sample/oos_validation.csv,8,21,pv_available_mwh,MWh,Pv available.,1
+results/out_of_sample/oos_validation.csv,8,22,pv_used_mwh,MWh,Pv used.,1
+results/out_of_sample/oos_validation.csv,8,23,pv_curtailment_mwh,MWh,Pv curtailment.,1
+results/out_of_sample/oos_validation.csv,8,24,fcs_max_utilization_pct,%,Fcs max utilization.,1
+results/out_of_sample/oos_validation.csv,8,25,hrs_max_utilization_pct,%,Hrs max utilization.,1
+results/out_of_sample/oos_validation.csv,8,26,socp_line1_peak_pct,%,Socp line1 peak.,1
+results/out_of_sample/oos_validation.csv,8,27,socp_substation_peak_pct,%,Socp substation peak.,1
+results/out_of_sample/oos_validation.csv,8,28,Q_reference_daily_usd,USD/day,Archived daily operating-objective reference for this validation case.,0
+results/out_of_sample/oos_validation.csv,8,29,Q_difference_daily_usd,USD/day,Daily operating objective minus its reference value.,1
+results/out_of_sample/oos_validation.csv,8,30,Q_relative_abs_difference,fraction,Absolute relative deviation from the daily reference objective.,1
+results/out_of_sample/oos_validation.csv,8,31,S5_relative_Q_and_primal_pass,Boolean,Boolean combination of the objective agreement and primal acceptance checks.,0
+results/out_of_sample/oos_validation.csv,8,32,compile_or_apply_s,s,Compile or apply.,0
+results/out_of_sample/oos_validation.csv,8,33,wall_s,s,Wall.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,1,time,PVGIS timestamp,Original PVGIS UTC hour stamp.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,2,P,W,PVGIS electrical power for the reference 1 kWp PV installation.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,3,G(i),W/m^2,PVGIS global irradiance in the plane of the PV modules.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,4,H_sun,degrees,Solar elevation reported by PVGIS.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,5,T2m,degrees C,PVGIS outdoor air temperature at 2 m height.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,6,WS10m,m/s,PVGIS wind speed at 10 m above ground.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,7,Int,flag,PVGIS solar-radiation reconstruction indicator.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,8,timestamp_utc,ISO 8601 timestamp,Timestamp in UTC.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,9,capacity_factor,fraction,PV output divided by the nominal PV rating.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,10,timestamp_cet_fixed,ISO 8601 timestamp,"Timestamp at fixed UTC+01:00, without a seasonal time adjustment.",0
+results/out_of_sample/pv_2018_hourly.csv,8760,11,local_date,ISO 8601 date,Local date at fixed UTC+01:00.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,12,hour,hour index,Zero-based clock-hour bin.,0
+results/out_of_sample/pv_2018_hourly.csv,8760,13,model_hour_1based,hour index,"One-based model hour h covering [h-1, h) in fixed CET.",0
+results/planning/case_comparison_costs.csv,3,1,case,case label,Experiment or planning case identifier.,0
+results/planning/case_comparison_costs.csv,3,2,annual_investment_usd_year,USD/year,Annual investment.,0
+results/planning/case_comparison_costs.csv,3,3,annual_electricity_usd_year,USD/year,Annual electricity.,1
+results/planning/case_comparison_costs.csv,3,4,annual_hydrogen_usd_year,USD/year,Annual hydrogen.,1
+results/planning/case_comparison_costs.csv,3,5,annual_ess_usd_year,USD/year,Annual ess.,1
+results/planning/case_comparison_costs.csv,3,6,annual_tn_potential_usd_year,USD/year,Annual tn potential.,0
+results/planning/case_comparison_costs.csv,3,7,annual_tn_realized_usd_year,USD/year,Annual tn realized.,0
+results/planning/case_comparison_costs.csv,3,8,j_usd_year,USD/year,"Planning objective, including the traffic potential cost.",1
+results/planning/case_comparison_costs.csv,3,9,sc_usd_year,USD/year,Annual social cost using realized traffic cost.,1
+results/planning/case_comparison_costs.csv,3,10,ac_minimum_voltage_pu,p.u.,Lowest voltage magnitude in the archived AC check.,0
+results/planning/case_plans.csv,20,1,parameter,identifier,Model parameter or infrastructure decision identifier.,0
+results/planning/case_plans.csv,20,2,label_zh,as recorded,Recorded label zh.,0
+results/planning/case_plans.csv,20,3,site,identifier,Candidate FCS or HRS site identifier.,0
+results/planning/case_plans.csv,20,4,unit,unit label,Unit used for the numerical value in this row.,0
+results/planning/case_plans.csv,20,5,case1,per row in unit,Case 1 value for the stated site and parameter.,12
+results/planning/case_plans.csv,20,6,case2,per row in unit,Case 2 value for the stated site and parameter.,0
+results/planning/case_plans.csv,20,7,case3,per row in unit,Case 3 value for the stated site and parameter.,0
+results/planning/final_plan.csv,8,1,site,identifier,Candidate FCS or HRS site identifier.,0
+results/planning/final_plan.csv,8,2,site_type,category,"Station type, either FCS or HRS.",0
+results/planning/final_plan.csv,8,3,built,Boolean,Whether the infrastructure site is built.,0
+results/planning/final_plan.csv,8,4,units,count,Installed number of compatible charging or dispensing devices.,0
+results/planning/final_plan.csv,8,5,pv_mw,MW,Installed PV peak capacity.,4
+results/planning/final_plan.csv,8,6,ess_mwh,MWh,Installed ESS energy capacity.,4
+results/planning/final_plan.csv,8,7,ess_power_mw,MW,Installed ESS power capacity.,4
+results/planning/sensitivity_plans.csv,8,1,name,identifier,Scenario or test identifier.,0
+results/planning/sensitivity_plans.csv,8,2,status,category,"Completion, feasibility, or acceptance status of the planning run.",0
+results/planning/sensitivity_plans.csv,8,3,h2_price_usd_kg,USD/kg,H2 price.,0
+results/planning/sensitivity_plans.csv,8,4,gamma_e,fraction,EV demand multiplier relative to baseline.,0
+results/planning/sensitivity_plans.csv,8,5,gamma_h,fraction,HV demand multiplier relative to baseline.,0
+results/planning/sensitivity_plans.csv,8,6,gamma_g,fraction,GV demand multiplier relative to baseline.,0
+results/planning/sensitivity_plans.csv,8,7,J,USD/year,"Planning objective, including annualized investment and annual weighted operating costs.",1
+results/planning/sensitivity_plans.csv,8,8,SC,USD/year,Annual social cost using realized traffic cost.,1
+results/planning/sensitivity_plans.csv,8,9,iterations,count,Number of planning iterations reported for the scenario.,1
+results/planning/sensitivity_plans.csv,8,10,candidates,count,Number of evaluated candidate plans.,1
+results/planning/sensitivity_plans.csv,8,11,wall_s,s,Wall.,1
+results/planning/sensitivity_plans.csv,8,12,master_calls,count,Number of master calls.,1
+results/planning/sensitivity_plans.csv,8,13,mosek_calls,count,Number of mosek calls.,1
+results/planning/sensitivity_plans.csv,8,14,master_native_s,s,Master native.,1
+results/planning/sensitivity_plans.csv,8,15,subproblem_total_s,s,Subproblem total.,2
+results/planning/sensitivity_plans.csv,8,16,certified_infeasible,Boolean,Whether there is a certificate of infeasibility.,1
+results/planning/sensitivity_plans.csv,8,17,UB,USD/year,Accepted upper bound on the annual planning objective.,1
+results/planning/sensitivity_plans.csv,8,18,LB,USD/year,Recognized lower bound on the annual planning objective.,1
+results/planning/sensitivity_plans.csv,8,19,absolute_gap,USD/year,Upper bound minus lower bound.,1
+results/planning/sensitivity_plans.csv,8,20,relative_gap,fraction,"Relative optimization gap, reported as a fraction.",1
+results/planning/sensitivity_plans.csv,8,21,grid_electricity_mwh_year,MWh/year,Grid electricity.,1
+results/planning/sensitivity_plans.csv,8,22,h2_import_kg_year,kg/year,H2 import.,1
+results/planning/sensitivity_plans.csv,8,23,p2h_mwh_year,MWh/year,P2h.,1
+results/planning/sensitivity_plans.csv,8,24,p2h_utilization_pct,%,P2h utilization.,1
+results/planning/sensitivity_plans.csv,8,25,pv_curtailment_mwh_year,MWh/year,Pv curtailment.,1
+results/planning/sensitivity_plans.csv,8,26,fcs_max_utilization_pct,%,Fcs max utilization.,1
+results/planning/sensitivity_plans.csv,8,27,hrs_max_utilization_pct,%,Hrs max utilization.,1
+results/planning/sensitivity_plans.csv,8,28,line1_max_loading_pct,%,Line1 max loading.,1
+results/planning/sensitivity_plans.csv,8,29,substation_max_loading_pct,%,Substation max loading.,1
+results/planning/sensitivity_plans.csv,8,30,CAPEX_USD_year,USD/year,Capex.,1
+results/planning/sensitivity_plans.csv,8,31,traffic_ue_annual_usd,USD/year,Traffic ue.,1
+results/planning/sensitivity_plans.csv,8,32,pn_purchase_annual_usd,USD/year,Pn purchase.,1
+results/planning/sensitivity_plans.csv,8,33,hn_purchase_annual_usd,USD/year,Hn purchase.,1
+results/planning/sensitivity_plans.csv,8,34,ess_throughput_annual_usd,USD/year,Ess throughput.,1
+results/planning/sensitivity_plans.csv,8,35,traffic_realized_annual_usd,USD/year,Traffic realized.,1
+results/planning/sensitivity_plans.csv,8,36,J_relative_change,fraction,Relative change in planning objective against the baseline.,1
+results/planning/sensitivity_plans.csv,8,37,SC_relative_change,fraction,Relative change in social cost against the baseline.,1
+results/planning/sensitivity_plans.csv,8,38,scenarios_original_math_primal_pass,count,Number of scenarios with original math primal pass.,1
+results/planning/sensitivity_plans.csv,8,39,scenarios_soc_tightness_pass,count,Number of scenarios with soc tightness pass.,1
+results/planning/sensitivity_plans.csv,8,40,scenarios_ac_converged_all_hours,count,Number of scenarios with AC converged all hours.,1
+results/planning/sensitivity_plans.csv,8,41,scenarios_ac_voltage_lower_numeric_borderline,count,Number of scenarios with AC voltage lower numeric borderline.,1
+results/planning/sensitivity_plans.csv,8,42,scenarios_hn_strict_input_pass,count,Number of scenarios with HN strict input pass.,1
+results/planning/sensitivity_plans.csv,8,43,scenarios_wardrop_strict_pass,count,Number of scenarios with wardrop strict pass.,1
+results/planning/sensitivity_plans.csv,8,44,scenarios_gan_exact_by_theorem,count,Number of scenarios with gan exact by theorem.,1
+results/planning/sensitivity_plans.csv,8,45,hn_min_raw_hrs_kg_h,kg/h,Hn min raw hrs.,1
+results/planning/sensitivity_plans.csv,8,46,same_sites_as_baseline,Boolean,Whether the sets of opened sites equal those of the baseline.,1
+results/planning/sensitivity_plans.csv,8,47,b_fcs_1,0/1,FCS build indicator at candidate site 1.,1
+results/planning/sensitivity_plans.csv,8,48,change_b_fcs_1_vs_baseline,change in build indicator,"FCS build indicator at candidate site 1, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,49,b_fcs_2,0/1,FCS build indicator at candidate site 2.,1
+results/planning/sensitivity_plans.csv,8,50,change_b_fcs_2_vs_baseline,change in build indicator,"FCS build indicator at candidate site 2, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,51,b_fcs_3,0/1,FCS build indicator at candidate site 3.,1
+results/planning/sensitivity_plans.csv,8,52,change_b_fcs_3_vs_baseline,change in build indicator,"FCS build indicator at candidate site 3, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,53,b_fcs_4,0/1,FCS build indicator at candidate site 4.,1
+results/planning/sensitivity_plans.csv,8,54,change_b_fcs_4_vs_baseline,change in build indicator,"FCS build indicator at candidate site 4, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,55,b_hrs_1,0/1,HRS build indicator at candidate site 1.,1
+results/planning/sensitivity_plans.csv,8,56,change_b_hrs_1_vs_baseline,change in build indicator,"HRS build indicator at candidate site 1, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,57,b_hrs_2,0/1,HRS build indicator at candidate site 2.,1
+results/planning/sensitivity_plans.csv,8,58,change_b_hrs_2_vs_baseline,change in build indicator,"HRS build indicator at candidate site 2, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,59,b_hrs_3,0/1,HRS build indicator at candidate site 3.,1
+results/planning/sensitivity_plans.csv,8,60,change_b_hrs_3_vs_baseline,change in build indicator,"HRS build indicator at candidate site 3, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,61,b_hrs_4,0/1,HRS build indicator at candidate site 4.,1
+results/planning/sensitivity_plans.csv,8,62,change_b_hrs_4_vs_baseline,change in build indicator,"HRS build indicator at candidate site 4, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,63,n_fcs_1,count,Installed FCS device count at candidate site 1.,1
+results/planning/sensitivity_plans.csv,8,64,change_n_fcs_1_vs_baseline,count,"Installed FCS device count at candidate site 1, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,65,n_fcs_2,count,Installed FCS device count at candidate site 2.,1
+results/planning/sensitivity_plans.csv,8,66,change_n_fcs_2_vs_baseline,count,"Installed FCS device count at candidate site 2, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,67,n_fcs_3,count,Installed FCS device count at candidate site 3.,1
+results/planning/sensitivity_plans.csv,8,68,change_n_fcs_3_vs_baseline,count,"Installed FCS device count at candidate site 3, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,69,n_fcs_4,count,Installed FCS device count at candidate site 4.,1
+results/planning/sensitivity_plans.csv,8,70,change_n_fcs_4_vs_baseline,count,"Installed FCS device count at candidate site 4, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,71,n_hrs_1,count,Installed HRS device count at candidate site 1.,1
+results/planning/sensitivity_plans.csv,8,72,change_n_hrs_1_vs_baseline,count,"Installed HRS device count at candidate site 1, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,73,n_hrs_2,count,Installed HRS device count at candidate site 2.,1
+results/planning/sensitivity_plans.csv,8,74,change_n_hrs_2_vs_baseline,count,"Installed HRS device count at candidate site 2, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,75,n_hrs_3,count,Installed HRS device count at candidate site 3.,1
+results/planning/sensitivity_plans.csv,8,76,change_n_hrs_3_vs_baseline,count,"Installed HRS device count at candidate site 3, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,77,n_hrs_4,count,Installed HRS device count at candidate site 4.,1
+results/planning/sensitivity_plans.csv,8,78,change_n_hrs_4_vs_baseline,count,"Installed HRS device count at candidate site 4, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,79,pv_mw_1,MW,Installed PV capacity at candidate site 1.,1
+results/planning/sensitivity_plans.csv,8,80,change_pv_mw_1_vs_baseline,MW,"Installed PV capacity at candidate site 1, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,81,pv_mw_2,MW,Installed PV capacity at candidate site 2.,1
+results/planning/sensitivity_plans.csv,8,82,change_pv_mw_2_vs_baseline,MW,"Installed PV capacity at candidate site 2, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,83,pv_mw_3,MW,Installed PV capacity at candidate site 3.,1
+results/planning/sensitivity_plans.csv,8,84,change_pv_mw_3_vs_baseline,MW,"Installed PV capacity at candidate site 3, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,85,pv_mw_4,MW,Installed PV capacity at candidate site 4.,1
+results/planning/sensitivity_plans.csv,8,86,change_pv_mw_4_vs_baseline,MW,"Installed PV capacity at candidate site 4, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,87,ess_mwh_1,MWh,Installed ESS energy capacity at candidate site 1.,1
+results/planning/sensitivity_plans.csv,8,88,change_ess_mwh_1_vs_baseline,MWh,"Installed ESS energy capacity at candidate site 1, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,89,ess_mwh_2,MWh,Installed ESS energy capacity at candidate site 2.,1
+results/planning/sensitivity_plans.csv,8,90,change_ess_mwh_2_vs_baseline,MWh,"Installed ESS energy capacity at candidate site 2, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,91,ess_mwh_3,MWh,Installed ESS energy capacity at candidate site 3.,1
+results/planning/sensitivity_plans.csv,8,92,change_ess_mwh_3_vs_baseline,MWh,"Installed ESS energy capacity at candidate site 3, minus the baseline value.",1
+results/planning/sensitivity_plans.csv,8,93,ess_mwh_4,MWh,Installed ESS energy capacity at candidate site 4.,1
+results/planning/sensitivity_plans.csv,8,94,change_ess_mwh_4_vs_baseline,MWh,"Installed ESS energy capacity at candidate site 4, minus the baseline value.",1

@@ -1,0 +1,9 @@
+scenario,source_label,season,irradiance_class,sampled_days,total_usable_days,annual_weight_days,daily_energy_kWh_per_kWp
+spring_high,Spring High,Spring,High,233,1824,46.625548245614034,5.4697393991416305
+spring_low,Spring Low,Spring,Low,227,1824,45.42489035087719,2.2272763876651975
+summer_high,Summer High,Summer,High,251,1824,50.22752192982456,5.290614462151394
+summer_low,Summer Low,Summer,Low,209,1824,41.822916666666664,2.677977799043062
+autumn_high,Autumn High,Autumn,High,185,1824,37.020285087719294,3.742008918918919
+autumn_low,Autumn Low,Autumn,Low,270,1824,54.02960526315789,1.157410148148148
+winter_high,Winter High,Winter,High,130,1824,26.01425438596491,2.8205149230769235
+winter_low,Winter Low,Winter,Low,319,1824,63.83497807017544,0.561404420062696

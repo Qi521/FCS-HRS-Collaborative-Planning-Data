@@ -1,0 +1,59 @@
+group,parameter,value,unit
+engineering,HOURS,24,hours
+engineering,TIME_STEP_H,1.0,h
+engineering,ANNUAL_WEIGHT_DAYS,365.0,days/year
+engineering,TRAFFIC_BASE_VEH_H,1000.0,vehicle/h
+engineering,BASE_MW,10.0,MW
+engineering,FCS_SERVICE_RATE_VEH_H_PER_UNIT,2.0,vehicle/h/unit
+engineering,HRS_SERVICE_RATE_VEH_H_PER_UNIT,8.0,vehicle/h/unit
+engineering,FCS_MAX_UNITS_PER_SITE,60.0,units/site
+engineering,HRS_MAX_UNITS_PER_SITE,4.0,units/site
+engineering,MAX_PV_MW,3.0,MW/site
+engineering,MAX_ESS_MWH,3.0,MWh/site
+engineering,ESS_DURATION_H,2.0,h
+engineering,ESS_MIN_SOC,0.1,dimensionless
+engineering,ESS_MAX_SOC,0.9,dimensionless
+engineering,ESS_INITIAL_SOC,0.5,dimensionless
+engineering,ESS_TERMINAL_SOC,0.5,dimensionless
+engineering,VALUE_OF_TIME_USD_PER_H,10.0,USD/h
+engineering,DAVIDSON_J,0.05,dimensionless
+engineering,DAVIDSON_DOMAIN_MARGIN_VEH_H,0.001,vehicle/h
+engineering,FCS_BASE_SERVICE_TIME_H,0.3333333333333333,h
+engineering,HRS_BASE_SERVICE_TIME_H,0.125,h
+engineering,HV_REFUEL_KG_PER_VEHICLE,5.0,kg/vehicle
+engineering,HRS_AUX_KWH_PER_KG,3.2,kWh/kg
+engineering,P2H_AUX_KWH_PER_KG,0.6,kWh/kg
+engineering,P2H_MAX_MW,10.0,MW
+engineering,P2H_KG_H_PER_MW,21.0,kg/(h MW)
+engineering,HN_BASE_DEMAND_SCALE,0.1,dimensionless
+engineering,HN_SOURCE_CAPACITY_KG_H,1000.0,kg/h
+engineering,EV_CHARGE_KWH_PER_VEHICLE,50.0,kWh/vehicle
+engineering,ESS_CHARGE_EFFICIENCY,0.95,dimensionless
+engineering,ESS_DISCHARGE_EFFICIENCY,0.95,dimensionless
+engineering,HRS_COMPRESSION_KWH_PER_KG,3.0,kWh/kg
+engineering,HRS_PRECOOLING_KWH_PER_KG,0.2,kWh/kg
+P2H,min_load_fraction,0.05,fraction of rated electrolyzer power
+P2H,max_load_fraction,1.0,fraction of rated electrolyzer power
+P2H,minimum electrolyzer load,0.5,MW
+P2H,minimum hydrogen production,10.5,kg/h
+PN,base_mva,10.0,MVA
+PN,base_kv_ll,12.66,kV
+PN,impedance_base_ohm,16.02756,ohm
+PN,current_base_A,456.0428666584721,A
+PN,current_limit_A,644.9420070519162,A
+PN,current_square_limit_pu2,2.0,p.u.^2
+PN,substation_mva,15.0,MVA
+HN,pressure_source_bar_g,50.0,bar(g)
+HN,hrs_min_bar_g,30.0,bar(g)
+HN,pressure_offset_bar,1.01325,bar(a)-bar(g)
+HN,FLOW_SCALE_KG_H,10000.0,kg/h
+HN,PRESSURE_SQUARED_SCALE_BAR2,1000.0,bar(a)^2
+HN,VELOCITY_SCREENING_LIMIT_M_S,20.0,"m/s, postcheck"
+PN,voltage_min,0.9,p.u.
+PN,voltage_max,1.05,p.u.
+HN,minimum_pressure,30.0,bar(g)
+HN,maximum_pressure,50.0,bar(g)
+economics,H2_PURCHASE_PRICE_USD_PER_KG,7.0,USD/kg
+economics,ESS_THROUGHPUT_COST_USD_PER_MWH,5.0,USD/MWh
+economics,ELECTRICITY_PRICE_TARGET_MEAN_USD_PER_KWH,0.085,USD/kWh
+economics,REAL_DISCOUNT_RATE,0.07,ratio/year
